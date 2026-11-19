@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第8回 クラスタスク ① / Week 8 Class Task 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F2F5F7;--surface:#FFFFFF;--ink:#1F2A44;--muted:#556078;--line:#D6DDE5;--teal:#176574;--teal-soft:#DCEDEF;
+--gold:#F2A541;--gold-soft:#FCEBD1;--red:#B3261E;--red-soft:#FBEBEB;--hero:#1F2A44;--hero-ink:#F4F6F8;--hero-muted:#BFCADB;
+--display:'M PLUS Rounded 1c','Noto Sans JP','Hiragino Maru Gothic ProN',sans-serif;--body:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding:0 16px 56px}
+.wrap{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+body.lang-en [lang="ja"]{display:none!important}
+body:not(.lang-en) [lang="en"]{display:none!important}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:0 0 28px 28px;margin-inline:-16px;padding:36px 24px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:34px solid var(--gold);opacity:.18}
+.hero-in{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:12px;position:relative}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:800}
+.hero .sub{color:var(--hero-muted);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin-inline:-16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar-in{max-width:900px;margin-inline:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.langs{margin-left:auto;display:flex;border:1px solid var(--teal);border-radius:999px;overflow:hidden}
+.langs button{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border:0;background:var(--surface);color:var(--teal);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--teal);color:#fff}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:70px}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+h2{font-size:clamp(23px,4vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.pill{display:inline-block;font-size:13px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.pts{display:inline-block;font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.important{background:var(--gold-soft);border:2px solid var(--gold);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.important b{font-family:var(--display)}
+.warn{background:var(--red-soft);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px}
+.hint{background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.src .card h3{font-size:17px}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--display);font-weight:800;margin-right:8px}
+.meta{font-size:14px;color:var(--muted)}
+.read{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.read b{color:var(--teal)}
+.fileis{font-size:15px;background:var(--teal-soft);border-radius:10px;padding:8px 12px;word-break:break-all}
+.dl{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.dl a{font-weight:700}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans textarea{font:inherit;font-size:15px;width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:vertical}
+.ans textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--teal)}
+.ans .copy{align-self:flex-end}
+.ansgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sumcard{gap:12px}
+.sumhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.copy.big{font-size:15px;padding:10px 18px;background:var(--teal);color:#fff;border-color:var(--teal)}
+.copy.big.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.preview{overflow-x:auto}
+.preview table{font-size:14px}
+.preview td.empty{color:#B7C2CF}
+.rbox{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.rbox label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.rbox input{width:18px;height:18px;accent-color:var(--teal)}
+.savenote{font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+td.in{min-width:150px;padding:6px}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--hero);color:#fff;font-weight:700}
+td.p{white-space:nowrap}
+td.code{font-family:var(--display);font-weight:800;color:var(--teal);white-space:nowrap}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.reason{background:var(--surface);border:2px solid var(--teal);border-radius:12px;padding:10px 14px}
+.reason b{font-family:var(--display);color:var(--teal);font-size:17px;display:block}
+.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.num{font-family:var(--display);font-weight:800;font-size:18px;background:var(--gold-soft);border-radius:10px;padding:6px 12px}
+.vs{font-weight:800;color:var(--muted)}
+.copyrow{display:flex;flex-direction:column;gap:6px}
+.copybox{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.copybox code{font-family:var(--body);font-size:16px;flex:1;white-space:pre-wrap;word-break:break-all}
+.copy{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;white-space:nowrap}
+.copy.done{background:var(--teal);color:#fff}
+.frame{background:var(--surface);border:1px dashed var(--teal);border-radius:12px;padding:12px 14px}
+.frame b{color:var(--teal)}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:3px;border-radius:999px;background:var(--slate-soft,#E4E8EE);border:1px solid #B7C2CF;font-size:12px;font-weight:700;vertical-align:super}
+.citeex{background:var(--bg);border-radius:10px;padding:10px 12px}
+.exs{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.credit{font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.credit a,.card a{color:var(--teal);word-break:break-all}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<p class="eyebrow"><span lang="ja">第8回 クラスタスク ①</span><span lang="en">Week 8 · Class Task 1</span></p>
+<h1><span lang="ja">同じテーマ、ちがう数字</span><span lang="en">Same topic, different numbers</span></h1>
+<p class="sub"><span lang="ja">パートA・B：資料を自分で読んでくらべる</span><span lang="en">Parts A and B: read and compare the sources yourself</span></p>
+<div class="tags"><span class="tag"><span lang="ja">パートA 20分</span><span lang="en">Part A 20 min</span></span><span class="tag"><span lang="ja">パートB 7分</span><span lang="en">Part B 7 min</span></span><span class="tag"><span lang="ja">AIは使わない</span><span lang="en">No AI</span></span><span class="tag"><span lang="ja">解答用紙 W8ClassTask.docx</span><span lang="en">Answer sheet W8ClassTask.docx</span></span></div>
+</div></header>
+<nav class="bar"><div class="bar-in"><a href="#sources"><span lang="ja">資料</span><span lang="en">Sources</span></a><a href="#partA"><span lang="ja">パートA</span><span lang="en">Part A</span></a><a href="#partB"><span lang="ja">パートB</span><span lang="en">Part B</span></a>
+<div class="langs" role="group" aria-label="Language"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="en" aria-pressed="false">English</button></div>
+</div></nav>
+<main class="wrap" style="margin-top:28px">
+
+<section id="intro">
+<p class="label"><span lang="ja">今日のテーマ</span><span lang="en">Today's topic</span></p>
+<h2><span lang="ja">南海トラフ地震：資料によって、数字がちがう？</span><span lang="en">The Nankai Trough earthquake: do the sources give different numbers?</span></h2>
+<p lang="ja">南海トラフ地震について、3つの資料を読みます。資料によって数字がちがうことがあります。でも、数字がちがうからといって、どちらかがまちがいとは限りません。<b>なぜちがうのか</b>を考えます。</p><p lang="en">You will read three sources about the Nankai Trough earthquake. The numbers are sometimes different. A different number does not always mean that one source is wrong. Think about <b>why</b> they are different.</p>
+<div class="important">
+<p lang="ja"><b>全部のページを読む必要はありません。</b>下の「読むところ」を、自分で読んでください。</p><p lang="en"><b>You do not need to read every page.</b> Read the parts listed under "Read these parts" yourself.</p>
+<p lang="ja"><b>パートAとBでは、AIを使いません。</b></p><p lang="en"><b>Do not use AI in Parts A and B.</b></p>
+<p lang="ja">答えは、解答用紙 <b>W8ClassTask.docx</b> に書きます。</p><p lang="en">Write your answers on the answer sheet <b>W8ClassTask.docx</b>.</p>
+</div>
+</section>
+
+<section id="sources">
+<p class="label"><span lang="ja">資料</span><span lang="en">Sources</span></p>
+<h2><span lang="ja">3つのPDF</span><span lang="en">Three PDFs</span></h2>
+
+<div class="src">
+<div class="card"><h3><a href="https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf" target="_blank" rel="noopener"><span lang="ja">「大阪府 中間とりまとめ」</span><span lang="en">"Osaka interim report"</span></a></h3>
+<p class="fileis"><span lang="ja">これは<b>「大阪府 中間とりまとめ」</b>のファイルです。<br>ファイル名：shiryou1-1.pdf</span><span lang="en">This is the <b>"Osaka interim report"</b> file.<br>File name: shiryou1-1.pdf</span></p>
+<p class="meta"><span lang="ja">大阪府 南海トラフ地震対応強化策検討委員会「中間とりまとめ」· 2019年（平成31年）1月 · 41ページ</span><span lang="en">Osaka Prefecture, Nankai Trough Earthquake Response Committee, interim report 「中間とりまとめ」 · January 2019 · 41 pages</span></p>
+<div class="read"><span lang="ja"><b>読むところ</b><br>① 「はじめに」（PDFの3ページ目。ページ番号はありません）<br>② 「１－８．南海トラフ巨大地震の被害想定（H25.8）」の表1-17 人的被害（死者）と、その下の※1・※2（ページ番号10。PDFの14ページ目）</span><span lang="en"><b>Read these parts</b><br>① The foreword 「はじめに」 (3rd page of the PDF; it has no page number)<br>② Section 1-8, Table 1-17 「人的被害（死者）」 (deaths) and the notes ※1 and ※2 under it (page number 10; 14th page of the PDF)</span></div>
+<div class="dl"><span lang="ja"><b>ファイルはここからダウンロード</b></span><span lang="en"><b>Download the file here</b></span><a href="https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf" target="_blank" rel="noopener"><span lang="ja">PDFを開く</span><span lang="en">Open the PDF</span> ↗</a></div>
+</div>
+<div class="card"><h3><a href="https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf" target="_blank" rel="noopener"><span lang="ja">「気象台 一口メモ」</span><span lang="en">"JMA memo No. 244"</span></a></h3>
+<p class="fileis"><span lang="ja">これは<b>「気象台 一口メモ」</b>のファイルです。<br>ファイル名：244_Long-termEvalution-NankaiTrough_202509.pdf</span><span lang="en">This is the <b>"JMA memo No. 244"</b> file.<br>File name: 244_Long-termEvalution-NankaiTrough_202509.pdf</span></p>
+<p class="meta"><span lang="ja">気象庁 大阪管区気象台「地震一口メモ No.244 南海トラフの地震活動に関する長期評価の一部改訂について」· 2ページ</span><span lang="en">Japan Meteorological Agency, Osaka Regional Headquarters, Earthquake memo No. 244 (on the partial revision of the long-term evaluation) · 2 pages</span></p>
+<div class="read"><span lang="ja"><b>読むところ</b><br>1ページ目全部（表と、表の下の（※）ランクの説明）</span><span lang="en"><b>Read these parts</b><br>All of page 1 (the table and the note (※) on ranks under it)</span></div>
+<div class="dl"><span lang="ja"><b>ファイルはここからダウンロード</b></span><span lang="en"><b>Download the file here</b></span><a href="https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf" target="_blank" rel="noopener"><span lang="ja">PDFを開く</span><span lang="en">Open the PDF</span> ↗</a></div>
+</div>
+<div class="card"><h3><a href="https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf" target="_blank" rel="noopener"><span lang="ja">「内閣府 被害想定」</span><span lang="en">"Cabinet Office damage estimate"</span></a></h3>
+<p class="fileis"><span lang="ja">これは<b>「内閣府 被害想定」</b>のファイルです。<br>ファイル名：saidai_01.pdf</span><span lang="en">This is the <b>"Cabinet Office damage estimate"</b> file.<br>File name: saidai_01.pdf</span></p>
+<p class="meta"><span lang="ja">内閣府（防災担当）中央防災会議 南海トラフ巨大地震対策検討ワーキンググループ「南海トラフ巨大地震 最大クラス地震における被害想定について【定量的な被害量】」· 令和7年（2025年）3月 · 101ページ</span><span lang="en">Cabinet Office (Disaster Management), Central Disaster Management Council working group, estimated damage from a maximum-class Nankai Trough earthquake 「被害想定について」 · March 2025 · 101 pages</span></p>
+<div class="read"><span lang="ja"><b>読むところ</b><br>① ページ番号1〜5（PDFの5〜9ページ目）<br>② ページ番号19の表の「死者数合計」（PDFの23ページ目）<br>③ ページ番号26の「避難の有無、避難開始時期の設定」（PDFの30ページ目）</span><span lang="en"><b>Read these parts</b><br>① Page numbers 1–5 (pages 5–9 of the PDF)<br>② The row 「死者数合計」 (total deaths) in the table on page number 19 (23rd page of the PDF)<br>③ The evacuation settings 「避難の有無、避難開始時期の設定」 on page number 26 (30th page of the PDF)</span></div>
+<div class="dl"><span lang="ja"><b>ファイルはここからダウンロード</b></span><span lang="en"><b>Download the file here</b></span><a href="https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf" target="_blank" rel="noopener"><span lang="ja">PDFを開く</span><span lang="en">Open the PDF</span> ↗</a></div>
+</div>
+</div>
+<div class="hint"><span lang="ja">「ページ番号」は資料に印刷されている番号、「PDFの〇ページ目」はPDFビューアーに表示されるページです。</span><span lang="en">"Page number" means the number printed on the page; "page ○ of the PDF" means the page number shown in your PDF viewer.</span></div>
+
+</section>
+
+<section id="partA">
+<p class="label"><span lang="ja">パートA</span><span lang="en">Part A</span></p>
+<h2><span lang="ja">資料を読んで表にする</span><span lang="en">Read the sources and fill in the table</span> <span class="pill"><span lang="ja">20分</span><span lang="en">20 min</span></span></h2>
+<p lang="ja">4つの質問の答えを、資料ごとに書きます。下の表に書くと、ページの一番下の「まとめ」に自動でまとまります。</p><p lang="en">Answer the four questions for each source. If you type in the table below, your answers are collected in the "Summary" at the bottom of the page.</p>
+<div class="important"><p lang="ja"><b>パートAは、自分の言葉で書くのではなく、資料の言葉と数字を<u>そのまま写します</u>。</b>（例：「〇〇％程度」「〇ランク」）資料に書いていないときは、「書いていない」と書きます。</p><p lang="en"><b>Answer Part A in Japanese.</b> Do not write in your own words: <u>copy</u> the words and numbers from the sources exactly as they are written (for example 「〇〇％程度」 or 「〇ランク」). Do not translate them. If a source does not say, write 「書いていない」.</p></div>
+<table>
+<tr><th></th><th><span lang="ja">質問</span><span lang="en">Question</span></th><th><span lang="ja">大阪府 中間とりまとめ</span><span lang="en">Osaka interim report</span></th><th><span lang="ja">気象台 一口メモ</span><span lang="en">JMA memo No. 244</span></th><th><span lang="ja">内閣府 被害想定</span><span lang="en">Cabinet Office damage estimate</span></th></tr>
+<tr><td class="code">A1</td><td><span lang="ja">今後30年以内の発生確率（％の数字）</span><span lang="en">Probability of the earthquake within the next 30 years — 今後30年以内の発生確率 (% numbers)</span><br><span class="meta"><span lang="ja">数字（％）で書いてある確率を全部書く。</span><span lang="en">Write every probability given as a number (％).</span></span></td><td class="in"><div class="ans"><textarea id="A1_s1" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A1_s2" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A1_s3" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td></tr><tr><td class="code">A2</td><td><span lang="ja">発生確率のランク</span><span lang="en">Rank of the probability — ランク</span><br><span class="meta"><span lang="ja">発生確率の高さを大まかに分けたグループで、「〇ランク」と書いてあるもの。</span><span lang="en">A rough group that shows how high the probability is, written as 「〇ランク」 (Rank ○).</span></span></td><td class="in"><div class="ans"><textarea id="A2_s1" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A2_s2" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A2_s3" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td></tr><tr><td class="code">A3</td><td><span lang="ja">想定死者数の合計（いちばん大きい数字）</span><span lang="en">Total estimated deaths — 想定死者数の合計 (the largest number)</span><br><span class="meta"><span lang="ja">「総数」や「死者数合計」などの言葉を探して、答えを見つける。</span><span lang="en">Look for terms such as 「総数」 (total) or 「死者数合計」 (total deaths) to find the answers.</span></span></td><td class="in"><div class="ans"><textarea id="A3_s1" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A3_s2" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A3_s3" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td></tr><tr><td class="code">A4</td><td><span lang="ja">A3の死者数は、どの地域の数字か</span><span lang="en">Which area are the A3 deaths for? — 地域</span><br><span class="meta"><span lang="ja">「全国」「近畿」「大阪府」「書いていない」のどれかを書く。</span><span lang="en">Write one of: "all Japan" (全国), "Kinki" (近畿), "Osaka Prefecture" (大阪府) or "not stated" (書いていない).</span></span></td><td class="in"><div class="ans"><textarea id="A4_s1" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A4_s2" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td><td class="in"><div class="ans"><textarea id="A4_s3" rows="3" placeholder="PDFには何と書いてある？ / What does the PDF say?"></textarea></div></td></tr>
+</table>
+<div class="card">
+<h3><span lang="ja">写し方のルール</span><span lang="en">Rules for copying</span></h3>
+<ol class="steps">
+<li><span lang="ja">資料に書いてあるとおりに写す。「約」「程度」「以上」なども、そのまま写す。</span><span lang="en">Copy exactly what the source says, including words like 約 (about), 程度 (about) and 以上 (or more).</span></li>
+<li><span lang="ja">数字がいくつかあるときは、全部書く。</span><span lang="en">If there are several numbers, write all of them.</span></li>
+<li><span lang="ja">資料に書いていないときは、<b>「書いていない」</b>と書く。これも正しい答えです。</span><span lang="en">If the source does not say, write <b>"書いていない" (not stated)</b>. This is also a correct answer.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="partB">
+<p class="label"><span lang="ja">パートB</span><span lang="en">Part B</span></p>
+<h2><span lang="ja">なぜちがう？</span><span lang="en">Why are they different?</span> <span class="pill"><span lang="ja">7分</span><span lang="en">7 min</span></span></h2>
+<div class="important"><p lang="ja"><b>書くのは4つですが、資料の中には少なくとも8つのちがいがあります。</b>そのうち5つは、パートAの表の中で見つかります。ほかのちがいは、「読むところ」の表の中にあります。</p><p lang="en"><b>You need to list four differences, but the sources contain at least eight.</b> Five of them can be found in your Part A table; the others are in the tables listed under "Read these parts".</p></div>
+<p lang="ja">パートAの表を見て、資料によって<b>ちがうところ</b>を見つけます。情報がちがうときは、資料をもう一度見て、<b>なぜちがうのか</b>を説明します。ちがう理由として考えられるのは、次の5つです。</p><p lang="en">Look at your Part A table and find the places where the sources are <b>different</b>. When information is different, look at the sources again and explain <b>why</b>. Here are the five possible reasons:</p>
+<div class="reasons"><div class="reason"><b><span lang="ja">時期</span><span lang="en">When</span></b><span lang="ja">いつの時点の数字かがちがう</span><span lang="en">The numbers are from different times.</span></div><div class="reason"><b><span lang="ja">計算方法</span><span lang="en">Method</span></b><span lang="ja">計算のしかた（モデル）がちがう</span><span lang="en">They were calculated in different ways (models).</span></div><div class="reason"><b><span lang="ja">前提条件</span><span lang="en">Assumption</span></b><span lang="ja">「〜の場合」という条件（避難の早さなど）がちがう</span><span lang="en">The "if…" condition (such as how fast people evacuate) is different.</span></div><div class="reason"><b><span lang="ja">地域</span><span lang="en">Area</span></b><span lang="ja">どこの数字か（全国・近畿・大阪府）がちがう</span><span lang="en">The numbers are for different areas (all Japan, Kinki, Osaka).</span></div><div class="reason"><b><span lang="ja">計算した機関</span><span lang="en">Who calculated</span></b><span lang="ja">計算した組織（国・府など）がちがう</span><span lang="en">Different organizations (the national government, the prefecture…) calculated them.</span></div></div>
+<div class="card">
+<h3><span lang="ja">ちがい1〜4に書くこと</span><span lang="en">What to write for Differences 1–4</span></h3>
+<ol class="steps">
+<li><span lang="ja">ちがいを<b>4つ</b>見つけて、下の「ちがい1」〜「ちがい4」に1つずつ書きます。ちがいは、パートAの表の<b>どこから見つけてもかまいません</b>（A1〜A4の番号とは関係ありません）。</span><span lang="en">Find <b>four</b> differences and write one in each of "Difference 1" to "Difference 4" below. You can find them <b>anywhere in your Part A table</b> (they are not linked to A1–A4).</span></li>
+<li><span lang="ja"><b>ちがい</b>：どの資料の、どの数字とどの数字がちがうか。</span><span lang="en"><b>The difference:</b> which numbers, in which sources, are different.</span></li>
+<li><span lang="ja"><b>理由</b>：5つの中から、あてはまるものを<b>全部</b>選ぶ（下の☐にチェック）。</span><span lang="en"><b>Reason:</b> choose <b>every</b> reason that fits, from the five above (tick the boxes below).</span></li>
+<li><span lang="ja"><b>説明</b>：なぜそう考えたかを1文で書く。資料のどこを見たかを入れる。</span><span lang="en"><b>Explanation:</b> one sentence saying why, including where in the sources you looked.</span></li>
+</ol>
+</div>
+<div class="hint"><span lang="ja">同じ資料の中で数字がちがう場合も、ちがいとして書いてよいです。片方の資料に<b>書いていないだけ</b>の場合は、ちがいに入りません。</span><span lang="en">A difference inside one source also counts. If one source simply <b>does not give</b> the information, that does not count as a difference.</span></div>
+<div class="frame"><p lang="ja"><b>説明の書き方の例</b>（「〇〇」「✕✕」には資料の名前が入ります）</p><p lang="en"><b>Example sentences</b> (put the names of the sources in place of ○○ and ✕✕)</p>
+<ul class="exs">
+<li><span lang="ja"><b>時期：</b>「〇〇」は2020年の資料で、「✕✕」はそれより新しい資料なので、数字がいつの時点のものかがちがうことが、ちがいの理由だと考えられる。</span><span lang="en"><b>When:</b> ○○ is from 2020, while ✕✕ is newer, so the difference is probably because the numbers are from different times.</span></li>
+<li><span lang="ja"><b>地域：</b>「〇〇」は大阪府だけの数字で、「✕✕」は関西全体の数字なので、地域がちがうことが、ちがいの理由だと考えられる。</span><span lang="en"><b>Area:</b> ○○ gives a number for Osaka Prefecture only, while ✕✕ gives a number for all of Kansai, so the difference is probably because they cover different areas.</span></li>
+<li><span lang="ja"><b>計算した機関：</b>「〇〇」の数字は市が計算し、「✕✕」の数字は国が計算しているので、計算した組織がちがうことが、ちがいの理由だと考えられる。</span><span lang="en"><b>Who calculated:</b> ○○'s number was calculated by a city, while ✕✕'s was calculated by the national government, so the difference is probably because different organizations calculated them.</span></li>
+</ul></div>
+<div class="card"><h3><span lang="ja">ちがい1</span><span lang="en">Difference 1</span></h3><div class="ansgrid">
+<div><b><span lang="ja">ちがい（どの資料の、どの数字とどの数字）</span><span lang="en">Difference (which numbers, in which sources)</span></b><div class="ans"><textarea id="B1_diff" rows="2" placeholder="どの資料の、どの数字とどの数字？ / Which numbers, in which sources?"></textarea></div></div>
+<div><b><span lang="ja">説明（1文）</span><span lang="en">Explanation (one sentence)</span></b><div class="ans"><textarea id="B1_expl" rows="2" placeholder="「〇〇」の△△を見ると… / In ○○, △△ shows…"></textarea></div></div>
+</div>
+<div><b><span lang="ja">理由（あてはまるものを全部）</span><span lang="en">Reason (choose every one that fits)</span></b><div class="rbox"><label><input type="checkbox" id="B1_r_jiki"> 時期</label><label><input type="checkbox" id="B1_r_houhou"> 計算方法</label><label><input type="checkbox" id="B1_r_jouken"> 前提条件</label><label><input type="checkbox" id="B1_r_chiiki"> 地域</label><label><input type="checkbox" id="B1_r_kikan"> 計算した機関</label></div></div>
+</div><div class="card"><h3><span lang="ja">ちがい2</span><span lang="en">Difference 2</span></h3><div class="ansgrid">
+<div><b><span lang="ja">ちがい（どの資料の、どの数字とどの数字）</span><span lang="en">Difference (which numbers, in which sources)</span></b><div class="ans"><textarea id="B2_diff" rows="2" placeholder="どの資料の、どの数字とどの数字？ / Which numbers, in which sources?"></textarea></div></div>
+<div><b><span lang="ja">説明（1文）</span><span lang="en">Explanation (one sentence)</span></b><div class="ans"><textarea id="B2_expl" rows="2" placeholder="「〇〇」の△△を見ると… / In ○○, △△ shows…"></textarea></div></div>
+</div>
+<div><b><span lang="ja">理由（あてはまるものを全部）</span><span lang="en">Reason (choose every one that fits)</span></b><div class="rbox"><label><input type="checkbox" id="B2_r_jiki"> 時期</label><label><input type="checkbox" id="B2_r_houhou"> 計算方法</label><label><input type="checkbox" id="B2_r_jouken"> 前提条件</label><label><input type="checkbox" id="B2_r_chiiki"> 地域</label><label><input type="checkbox" id="B2_r_kikan"> 計算した機関</label></div></div>
+</div><div class="card"><h3><span lang="ja">ちがい3</span><span lang="en">Difference 3</span></h3><div class="ansgrid">
+<div><b><span lang="ja">ちがい（どの資料の、どの数字とどの数字）</span><span lang="en">Difference (which numbers, in which sources)</span></b><div class="ans"><textarea id="B3_diff" rows="2" placeholder="どの資料の、どの数字とどの数字？ / Which numbers, in which sources?"></textarea></div></div>
+<div><b><span lang="ja">説明（1文）</span><span lang="en">Explanation (one sentence)</span></b><div class="ans"><textarea id="B3_expl" rows="2" placeholder="「〇〇」の△△を見ると… / In ○○, △△ shows…"></textarea></div></div>
+</div>
+<div><b><span lang="ja">理由（あてはまるものを全部）</span><span lang="en">Reason (choose every one that fits)</span></b><div class="rbox"><label><input type="checkbox" id="B3_r_jiki"> 時期</label><label><input type="checkbox" id="B3_r_houhou"> 計算方法</label><label><input type="checkbox" id="B3_r_jouken"> 前提条件</label><label><input type="checkbox" id="B3_r_chiiki"> 地域</label><label><input type="checkbox" id="B3_r_kikan"> 計算した機関</label></div></div>
+</div><div class="card"><h3><span lang="ja">ちがい4</span><span lang="en">Difference 4</span></h3><div class="ansgrid">
+<div><b><span lang="ja">ちがい（どの資料の、どの数字とどの数字）</span><span lang="en">Difference (which numbers, in which sources)</span></b><div class="ans"><textarea id="B4_diff" rows="2" placeholder="どの資料の、どの数字とどの数字？ / Which numbers, in which sources?"></textarea></div></div>
+<div><b><span lang="ja">説明（1文）</span><span lang="en">Explanation (one sentence)</span></b><div class="ans"><textarea id="B4_expl" rows="2" placeholder="「〇〇」の△△を見ると… / In ○○, △△ shows…"></textarea></div></div>
+</div>
+<div><b><span lang="ja">理由（あてはまるものを全部）</span><span lang="en">Reason (choose every one that fits)</span></b><div class="rbox"><label><input type="checkbox" id="B4_r_jiki"> 時期</label><label><input type="checkbox" id="B4_r_houhou"> 計算方法</label><label><input type="checkbox" id="B4_r_jouken"> 前提条件</label><label><input type="checkbox" id="B4_r_chiiki"> 地域</label><label><input type="checkbox" id="B4_r_kikan"> 計算した機関</label></div></div>
+</div>
+</section>
+
+<section id="summary">
+<p class="label"><span lang="ja">解答用紙に貼る</span><span lang="en">Paste into the answer sheet</span></p>
+<h2><span lang="ja">まとめ（自動で更新されます）</span><span lang="en">Summary (updates automatically)</span></h2>
+<p lang="ja">上に書いた答えが、ここに自動でまとまります。<b>パートごとに「コピー」を1回押して</b>、解答用紙のそのパートの枠に貼り付けます。</p><p lang="en">Your answers above are collected here automatically. <b>Press "Copy" once for each part</b> and paste into that part&#39;s box on the answer sheet.</p>
+<div class="savenote"><span lang="ja">このページに書いた答えは、このブラウザにだけ保存されます。<b>点になるのは、Wordの解答用紙に貼った答えだけです。</b></span><span lang="en">Answers you type on this page are saved only in this browser. <b>Only the answers in the Word answer sheet are graded.</b></span></div>
+<div class="card sumcard"><div class="sumhead"><h3><span lang="ja">パートAの答え（3点）</span><span lang="en">Part A answers (3 pts)</span></h3>
+<button class="copy big" data-part="A"><span lang="ja">パートAをコピー</span><span lang="en">Copy Part A</span></button></div>
+<div class="preview" id="prev_A"></div></div><div class="card sumcard"><div class="sumhead"><h3><span lang="ja">パートBの答え（2点）</span><span lang="en">Part B answers (2 pts)</span></h3>
+<button class="copy big" data-part="B"><span lang="ja">パートBをコピー</span><span lang="en">Copy Part B</span></button></div>
+<div class="preview" id="prev_B"></div></div>
+<script>window.W8SUM=[{"id": "A", "ja": "パートAの答え（3点）", "en": "Part A answers (3 pts)", "btn_ja": "パートAをコピー", "btn_en": "Copy Part A", "cols": ["質問", "大阪府 中間とりまとめ", "気象台 一口メモ", "内閣府 被害想定"], "widths": [25, 25, 25, 25], "rows": [{"label": "A1 今後30年以内の発生確率（％の数字）", "keys": ["A1_s1", "A1_s2", "A1_s3"]}, {"label": "A2 発生確率のランク", "keys": ["A2_s1", "A2_s2", "A2_s3"]}, {"label": "A3 想定死者数の合計（いちばん大きい数字）", "keys": ["A3_s1", "A3_s2", "A3_s3"]}, {"label": "A4 A3の死者数は、どの地域の数字か", "keys": ["A4_s1", "A4_s2", "A4_s3"]}]}, {"id": "B", "ja": "パートBの答え（2点）", "en": "Part B answers (2 pts)", "btn_ja": "パートBをコピー", "btn_en": "Copy Part B", "cols": ["", "ちがい", "理由", "説明"], "widths": [10, 32, 17, 41], "rows": [{"label": "ちがい1", "keys": ["B1_diff", [["B1_r_jiki", "時期"], ["B1_r_houhou", "計算方法"], ["B1_r_jouken", "前提条件"], ["B1_r_chiiki", "地域"], ["B1_r_kikan", "計算した機関"]], "B1_expl"]}, {"label": "ちがい2", "keys": ["B2_diff", [["B2_r_jiki", "時期"], ["B2_r_houhou", "計算方法"], ["B2_r_jouken", "前提条件"], ["B2_r_chiiki", "地域"], ["B2_r_kikan", "計算した機関"]], "B2_expl"]}, {"label": "ちがい3", "keys": ["B3_diff", [["B3_r_jiki", "時期"], ["B3_r_houhou", "計算方法"], ["B3_r_jouken", "前提条件"], ["B3_r_chiiki", "地域"], ["B3_r_kikan", "計算した機関"]], "B3_expl"]}, {"label": "ちがい4", "keys": ["B4_diff", [["B4_r_jiki", "時期"], ["B4_r_houhou", "計算方法"], ["B4_r_jouken", "前提条件"], ["B4_r_chiiki", "地域"], ["B4_r_kikan", "計算した機関"]], "B4_expl"]}]}];</script>
+</section>
+
+<section id="next">
+<div class="warn"><p lang="ja"><b>まだ提出しません。</b>パートBが終わったら、先生の指示を待ちます。</p><p lang="en"><b>Do not submit yet.</b> When you finish Part B, wait for the teacher.</p></div>
+
+<div class="credit">
+<p><span lang="ja">資料</span><span lang="en">Sources</span></p>
+<p><span lang="ja">「大阪府 中間とりまとめ」：大阪府 南海トラフ地震対応強化策検討委員会「中間とりまとめ」（2019年1月）</span><span lang="en">"Osaka interim report": Osaka Prefecture, Nankai Trough Earthquake Response Committee, interim report (January 2019)</span> <a href="https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf">https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf</a></p>
+<p><span lang="ja">「気象台 一口メモ」：気象庁 大阪管区気象台「地震一口メモ No.244 南海トラフの地震活動に関する長期評価の一部改訂について」</span><span lang="en">"JMA memo No. 244": Japan Meteorological Agency, Osaka Regional Headquarters, Earthquake memo No. 244</span> <a href="https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf">https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf</a></p>
+<p><span lang="ja">「内閣府 被害想定」：内閣府（防災担当）中央防災会議 南海トラフ巨大地震対策検討ワーキンググループ「南海トラフ巨大地震 最大クラス地震における被害想定について【定量的な被害量】」（令和7年3月）</span><span lang="en">"Cabinet Office damage estimate": Cabinet Office (Disaster Management), Central Disaster Management Council working group, estimated damage from a maximum-class Nankai Trough earthquake (March 2025)</span> <a href="https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf">https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf</a></p>
+</div>
+
+</section>
+
+</main>
+<script>
+function setLang(l){document.body.classList.toggle('lang-en',l==='en');document.documentElement.lang=l==='en'?'en':'ja';
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('w8lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{const s=localStorage.getItem('w8lang');if(s)setLang(s)}catch(e){}
+document.querySelectorAll('textarea[id]').forEach(t=>{try{const v=localStorage.getItem('w8_'+t.id);if(v)t.value=v}catch(e){}
+ t.addEventListener('input',()=>{try{localStorage.setItem('w8_'+t.id,t.value)}catch(e){}})});
+document.querySelectorAll('input[type=checkbox][id]').forEach(c=>{try{c.checked=localStorage.getItem('w8_'+c.id)==='1'}catch(e){}
+ c.addEventListener('change',()=>{try{localStorage.setItem('w8_'+c.id,c.checked?'1':'0')}catch(e){};renderAll()})});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const val=k=>{const e=document.getElementById(k);return e?e.value.trim():''};
+const TS='border-collapse:collapse;font-size:10.5pt;font-family:Yu Gothic,Meiryo,sans-serif';
+const CS='border:1px solid #8A96A8;padding:4px 6px;vertical-align:top';
+function cellsOf(r){return r.keys.map(k=>Array.isArray(k)?k.filter(x=>{const c=document.getElementById(x[0]);return c&&c.checked}).map(x=>x[1]).join('、'):val(k))}
+function build(p,forCopy){let h='<table style="'+TS+';width:100%">'+(p.widths?'<colgroup>'+p.widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup>':''),t=p.cols.join('\t')+'\n';
+ h+='<tr>'+p.cols.map(c=>'<th style="'+CS+';background:#DCEDEF;color:#1F2A44">'+esc(c)+'</th>').join('')+'</tr>';
+ p.rows.forEach(r=>{const cells=cellsOf(r);
+  h+='<tr><th style="'+CS+';background:#EAF0F4;color:#1F2A44;text-align:left">'+esc(r.label)+'</th>'+cells.map(c=>c?'<td style="'+CS+'">'+esc(c)+'</td>':(forCopy?'<td style="'+CS+'"></td>':'<td style="'+CS+'" class="empty">—</td>')).join('')+'</tr>';
+  t+=r.label+'\t'+cells.map(c=>c.replace(/\n/g,' ')).join('\t')+'\n'});
+ return {h:h+'</table>',t}}
+function renderAll(){(window.W8SUM||[]).forEach(p=>{const d=document.getElementById('prev_'+p.id);if(d)d.innerHTML=build(p,false).h})}
+document.querySelectorAll('textarea[id]').forEach(t=>t.addEventListener('input',renderAll));
+renderAll();
+document.querySelectorAll('.copy[data-part]').forEach(b=>b.addEventListener('click',async()=>{
+ const p=(window.W8SUM||[]).find(x=>x.id===b.dataset.part);const o=b.innerHTML;const r=build(p,true);
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([r.h],{type:'text/html'}),'text/plain':new Blob([r.t],{type:'text/plain'})})])}
+ catch(e){const tmp=document.createElement('div');tmp.innerHTML=r.h;tmp.style.position='fixed';tmp.style.left='-9999px';document.body.appendChild(tmp);
+  const rg=document.createRange();rg.selectNodeContents(tmp);const s=getSelection();s.removeAllRanges();s.addRange(rg);document.execCommand('copy');s.removeAllRanges();tmp.remove()}
+ b.classList.add('done');b.innerHTML='✓ '+(document.body.classList.contains('lang-en')?'Copied':'コピーしました');setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1800)}));
+document.querySelectorAll('.copy[data-t]').forEach(b=>b.addEventListener('click',async()=>{
+ const el=document.getElementById(b.dataset.t);
+const t=('value' in el)?el.value:el.innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.t));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+ b.classList.add('done');const o=b.innerHTML;b.innerHTML='✓';setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1500)}));
+</script>
+</body>
+</html>
