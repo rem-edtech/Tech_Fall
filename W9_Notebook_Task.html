@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第9回 クラスタスク / Week 9 Class Task</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F2F5F7;--surface:#FFFFFF;--ink:#1F2A44;--muted:#556078;--line:#D6DDE5;--teal:#176574;--teal-soft:#DCEDEF;
+--gold:#F2A541;--gold-soft:#FCEBD1;--red:#B3261E;--red-soft:#FBEBEB;--hero:#1F2A44;--hero-ink:#F4F6F8;--hero-muted:#BFCADB;
+--display:'M PLUS Rounded 1c','Noto Sans JP','Hiragino Maru Gothic ProN',sans-serif;--body:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding:0 16px 56px}
+.wrap{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+body.lang-en [lang="ja"]{display:none!important}
+body:not(.lang-en) [lang="en"]{display:none!important}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:0 0 28px 28px;margin-inline:-16px;padding:36px 24px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:34px solid var(--gold);opacity:.18}
+.hero-in{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:12px;position:relative}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:800}
+.hero .sub{color:var(--hero-muted);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin-inline:-16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar-in{max-width:900px;margin-inline:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.langs{margin-left:auto;display:flex;border:1px solid var(--teal);border-radius:999px;overflow:hidden}
+.langs button{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border:0;background:var(--surface);color:var(--teal);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--teal);color:#fff}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:70px}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+h2{font-size:clamp(23px,4vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.pill{display:inline-block;font-size:13px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.pts{display:inline-block;font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.important{background:var(--gold-soft);border:2px solid var(--gold);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.important b{font-family:var(--display)}
+.warn{background:var(--red-soft);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px}
+.hint{background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.src .card h3{font-size:17px}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--display);font-weight:800;margin-right:8px}
+.meta{font-size:14px;color:var(--muted)}
+.read{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.read b{color:var(--teal)}
+.fileis{font-size:15px;background:var(--teal-soft);border-radius:10px;padding:8px 12px;word-break:break-all}
+.dl{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.dl a{font-weight:700}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans textarea{font:inherit;font-size:15px;width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:vertical}
+.ans textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--teal)}
+.ans .copy{align-self:flex-end}
+.ansgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sumcard{gap:12px}
+.sumhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.copy.big{font-size:15px;padding:10px 18px;background:var(--teal);color:#fff;border-color:var(--teal)}
+.copy.big.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.preview{overflow-x:auto}
+.preview table{font-size:14px}
+.preview td.empty{color:#B7C2CF}
+.rbox{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.rbox label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.rbox input{width:18px;height:18px;accent-color:var(--teal)}
+.savenote{font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+td.in{min-width:150px;padding:6px}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--hero);color:#fff;font-weight:700}
+td.p{white-space:nowrap}
+td.code{font-family:var(--display);font-weight:800;color:var(--teal);white-space:nowrap}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.reason{background:var(--surface);border:2px solid var(--teal);border-radius:12px;padding:10px 14px}
+.reason b{font-family:var(--display);color:var(--teal);font-size:17px;display:block}
+.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.num{font-family:var(--display);font-weight:800;font-size:18px;background:var(--gold-soft);border-radius:10px;padding:6px 12px}
+.vs{font-weight:800;color:var(--muted)}
+.copyrow{display:flex;flex-direction:column;gap:6px}
+.copybox{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.copybox code{font-family:var(--body);font-size:16px;flex:1;white-space:pre-wrap;word-break:break-all}
+.copy{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;white-space:nowrap}
+.copy.done{background:var(--teal);color:#fff}
+.frame{background:var(--surface);border:1px dashed var(--teal);border-radius:12px;padding:12px 14px}
+.frame b{color:var(--teal)}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:3px;border-radius:999px;background:var(--slate-soft,#E4E8EE);border:1px solid #B7C2CF;font-size:12px;font-weight:700;vertical-align:super}
+.citeex{background:var(--bg);border-radius:10px;padding:10px 12px}
+.exs{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.shot{margin:4px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.shot img{display:block;width:100%;height:auto}
+.shot .miss{padding:28px;text-align:center;color:var(--muted);background:repeating-linear-gradient(45deg,#F2F5F7,#F2F5F7 10px,#E9EEF2 10px,#E9EEF2 20px)}
+.shot figcaption{font-size:14px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+.credit{font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.credit a,.card a{color:var(--teal);word-break:break-all}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<p class="eyebrow"><span lang="ja">第9回 クラスタスク</span><span lang="en">Week 9 · Class Task</span></p>
+<h1><span lang="ja">同じ資料、ちがうレポート</span><span lang="en">Same sources, different reports</span></h1>
+<p class="sub"><span lang="ja">学習ガイド・概要説明資料・独自に作成したレポートをくらべる</span><span lang="en">Compare a Study Guide, a Briefing Doc and your own report</span></p>
+<div class="tags"><span class="tag"><span lang="ja">パートA 12分</span><span lang="en">Part A 12 min</span></span><span class="tag"><span lang="ja">パートB 6分</span><span lang="en">Part B 6 min</span></span><span class="tag"><span lang="ja">パートC 10分</span><span lang="en">Part C 10 min</span></span><span class="tag"><span lang="ja">パートD 8分</span><span lang="en">Part D 8 min</span></span><span class="tag"><span lang="ja">解答用紙 W9ClassTask.docx</span><span lang="en">Answer sheet W9ClassTask.docx</span></span></div>
+</div></header>
+<nav class="bar"><div class="bar-in"><a href="#ready"><span lang="ja">準備</span><span lang="en">Ready</span></a><a href="#howto"><span lang="ja">作り方</span><span lang="en">How to</span></a><a href="#points"><span lang="ja">P1〜P6</span><span lang="en">P1–P6</span></a><a href="#partA"><span lang="ja">A</span><span lang="en">A</span></a><a href="#partB"><span lang="ja">B</span><span lang="en">B</span></a><a href="#partC"><span lang="ja">C</span><span lang="en">C</span></a><a href="#partD"><span lang="ja">D</span><span lang="en">D</span></a><a href="#submit"><span lang="ja">提出</span><span lang="en">Submit</span></a>
+<div class="langs" role="group" aria-label="Language"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="en" aria-pressed="false">English</button></div>
+</div></nav>
+<main class="wrap" style="margin-top:28px">
+
+<div class="important">
+<p lang="ja"><b>解答用紙：<a href="#ROSS-link-W9ClassTask.docx">W9ClassTask.docx</a> をダウンロードして、Wordの解答用紙に直接書きます。</b></p><p lang="en"><b>Answer sheet: download <a href="#ROSS-link-W9ClassTask.docx">W9ClassTask.docx</a> and type straight into the Word sheet.</b></p>
+<p lang="ja"><b>日本語でも英語でもかまいません。</b>Notebookの画面、レポートの言語、解答用紙の答えは、日本語か英語の使いやすい方を選んでください。</p><p lang="en"><b>You may work in Japanese or English.</b> For the Notebook screen, the report language and your answers on the sheet, use whichever is easier for you.</p>
+<p lang="ja">提出するのは W9ClassTask.docx だけです。ほかのファイル（自分のWord・PDF・写真など）は0点です。</p><p lang="en">Submit only W9ClassTask.docx. Any other file (your own Word file, PDF, photo…) scores 0.</p>
+</div>
+
+<section id="ready">
+<p class="label"><span lang="ja">準備 · 3分</span><span lang="en">GET READY · 3 MIN</span></p>
+<h2><span lang="ja">先週のノートブックを開いて、ソースの名前を変える</span><span lang="en">Open last week's notebook and rename the sources</span></h2>
+<ol class="steps"><li><span lang="ja"><a href="https://notebook.google.com">notebook.google.com</a> で、先週のノートブック（南海トラフ）を開く。</span><span lang="en">Open last week's notebook (Nankai Trough) at <a href="https://notebook.google.com">notebook.google.com</a>.</span></li><li><span lang="ja">ノートブックがない人：新しいノートブックを作って、下の3つのPDFを入れる。リンクから元のPDFをダウンロードして、そのPDFをアップロードします。</span><span lang="en">No notebook? Make a new one and add the three PDFs below. Download the original PDFs from these links and upload those PDFs.</span></li></ol>
+<div class="card">
+<p><span class="no">1</span><a href="https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf"><span lang="ja">大阪府 中間とりまとめ（shiryou1-1.pdf）</span><span lang="en">Osaka interim report (shiryou1-1.pdf)</span></a></p>
+<p><span class="no">2</span><a href="https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf"><span lang="ja">気象台 一口メモ（244_…202509.pdf）</span><span lang="en">JMA memo No. 244 (244_…202509.pdf)</span></a></p>
+<p><span class="no">3</span><a href="https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf"><span lang="ja">内閣府 被害想定（saidai_01.pdf）</span><span lang="en">Cabinet Office damage estimate (saidai_01.pdf)</span></a></p>
+</div>
+<h3><span lang="ja">ソースの名前を変える</span><span lang="en">Rename the sources</span></h3>
+<p lang="ja">ソースの名前が「244_Long-term…pdf」のままだと、レポートの出典が読みにくくなります。<b>作った組織と日付</b>がわかる名前に変えます。</p><p lang="en">If a source is still called "244_Long-term…pdf", the references in your reports are hard to read. Rename each PDF so it shows <b>who made it and when</b>.</p>
+<ol class="steps"><li><span lang="ja">画面の左の「ソース」で、PDFの右の「︙」を押して、「ソース名を変更」を選ぶ。</span><span lang="en">In Sources on the left, click "︙" next to a PDF and choose 「ソース名を変更」 (Rename source).</span></li><li><span lang="ja">下の名前に変える（3つとも）。</span><span lang="en">Change the names as below (all three).</span></li></ol>
+<table><tr><th><span lang="ja">今の名前</span><span lang="en">Current name</span></th><th><span lang="ja">新しい名前</span><span lang="en">New name</span></th></tr>
+<tr><td>shiryou1-1.pdf</td><td><span lang="ja">大阪府 2019年1月 中間とりまとめ</span><span lang="en">Osaka Prefecture 2019-01 interim report</span></td></tr>
+<tr><td>244_Long-termEvalution-NankaiTrough_202509.pdf</td><td><span lang="ja">大阪管区気象台 2025年9月 一口メモ</span><span lang="en">JMA Osaka 2025-09 memo No.244</span></td></tr>
+<tr><td>saidai_01.pdf</td><td><span lang="ja">内閣府 2025年3月 被害想定</span><span lang="en">Cabinet Office 2025-03 damage estimate</span></td></tr></table>
+<figure class="shot"><img src="img/w9_9.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 9 · Screenshot 9</div>'"><figcaption><span lang="ja">「︙」→「ソース名を変更」</span><span lang="en">"︙" → 「ソース名を変更」 (Rename source)</span></figcaption></figure>
+<div class="hint"><p lang="ja">ほかのソース（ウェブページや動画）は、そのままでかまいません。パートDでは、この3つのPDFを使います。</p><p lang="en">Leave the other sources (web page, video) as they are. Part D uses these three PDFs.</p></div>
+<figure class="shot"><img src="img/w9_1.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 1 · Screenshot 1</div>'"><figcaption><span lang="ja">画面の右の「Studio」で「レポート」を押します。</span><span lang="en">In Studio on the right, click Reports.</span></figcaption></figure>
+</section>
+
+<section id="howto">
+<p class="label"><span lang="ja">レポートの作り方</span><span lang="en">HOW TO MAKE A REPORT</span></p>
+<h2><span lang="ja">「ドキュメント」を選んで、言語を選ぶ</span><span lang="en">Choose Document, then choose the language</span></h2>
+<div class="warn"><p lang="ja"><b>はじめは「インタラクティブ」が選ばれています。</b>そのまま生成しないで、必ず「ドキュメント」を選んでください。</p><p lang="en"><b>"Interactive" is selected at first.</b> Do not generate it: always choose "Document".</p></div>
+<figure class="shot"><img src="img/w9_2.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 2 · Screenshot 2</div>'"><figcaption><span lang="ja">はじめの画面：「インタラクティブ」が選ばれている。</span><span lang="en">First screen: Interactive is selected.</span></figcaption></figure>
+<figure class="shot"><img src="img/w9_3.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 3 · Screenshot 3</div>'"><figcaption><span lang="ja">「ドキュメント」を押すと、テンプレートが出ます。</span><span lang="en">Click Document to see the templates.</span></figcaption></figure>
+<div class="warn"><p lang="ja"><b>「言語を選択」で、日本語か英語を選びます。</b>毎回、使いたい言語になっているか確かめてから生成します。</p><p lang="en"><b>In "言語を選択" (Choose language), pick English or Japanese.</b> Check it every time before you generate. The rest of the screen may stay in Japanese; the report will be in the language you choose.</p></div>
+<figure class="shot"><img src="img/w9_4.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 4 · Screenshot 4</div>'"><figcaption><span lang="ja">言語とソースの画面。日本語か英語を選んで「生成」。</span><span lang="en">Language and sources screen: choose English or Japanese, then Generate.</span></figcaption></figure>
+</section>
+
+<section id="points">
+<p class="label"><span lang="ja">6つのポイント</span><span lang="en">SIX KEY POINTS</span></p>
+<h2><span lang="ja">P1〜P6は入っている？</span><span lang="en">Are P1–P6 there?</span></h2>
+<p lang="ja">3つのレポートに、この6つが入っているかを調べます。入っていれば ○、なければ ×。<b>数字か内容が入っていれば、言いかえでも ○</b>です。</p><p lang="en">Check whether each of the three reports contains these six points. ○ if it is there, × if not. <b>A reworded version counts as ○ if the number or idea is there.</b></p>
+<table><tr><td class="code">P1</td><td><span lang="ja">2025年の一部改訂で、30年以内の発生確率は「60％～90％程度以上」と「20％～50％」になった。</span><span lang="en">After the 2025 partial revision, the 30-year probability is "60–90% or more" and "20–50%".</span></td></tr><tr><td class="code">P2</td><td><span lang="ja">確率が変わったのは計算のしかたが変わったからで、危険度が急に高まったわけではない。</span><span lang="en">It changed because the calculation method changed, not because the danger suddenly rose.</span></td></tr><tr><td class="code">P3</td><td><span lang="ja">発生確率のランクは「Ⅲ」（いちばん高いランク）。</span><span lang="en">The probability rank is III (the highest rank).</span></td></tr><tr><td class="code">P4</td><td><span lang="ja">内閣府の想定：全国の死者数は、最大で約298,000人。</span><span lang="en">Cabinet Office estimate: up to about 298,000 deaths nationwide.</span></td></tr><tr><td class="code">P5</td><td><span lang="ja">大阪府の想定：大阪府の死者数は、最大で133,891人（早期避難率が低い場合）。</span><span lang="en">Osaka Prefecture estimate: up to 133,891 deaths in Osaka Prefecture (if few people evacuate early).</span></td></tr><tr><td class="code">P6</td><td><span lang="ja">早く避難すれば、死者数は大きく減る。</span><span lang="en">Evacuating early greatly reduces deaths.</span></td></tr></table>
+</section>
+
+<section id="partA">
+<p class="label"><span lang="ja">パートA</span><span lang="en">PART A</span></p>
+<h2><span lang="ja">学習ガイド</span><span lang="en">Study Guide</span> <span class="pill"><span lang="ja">12分</span><span lang="en">12 min</span></span></h2>
+<ol class="steps"><li><span lang="ja">「レポート」→「ドキュメント」→「学習ガイド」を選んで、日本語か英語で生成する。</span><span lang="en">Reports → Document → Study Guide, in English or Japanese, then Generate.</span></li><li><span lang="ja"><b>A1</b> P1〜P6に ○ か × をつける。</span><span lang="en"><b>A1</b> Tick ○ or × for P1–P6.</span></li><li><span lang="ja"><b>A2</b> 「ショートアンサー・クイズ」から、答えやすい問題を1つ選んで、解答用紙にコピーする。</span><span lang="en"><b>A2</b> From the short-answer quiz, choose a question you can answer and copy it onto the sheet.</span></li><li><span lang="ja"><b>A3</b> 答えを見ないで、AIも使わないで、自分で1〜2文で答える。</span><span lang="en"><b>A3</b> Answer it yourself in 1–2 sentences, without looking at the answer and without AI.</span></li><li><span lang="ja"><b>A4</b> 学習ガイドの下の方にある解答を見る。あなたの答えと合っていた？</span><span lang="en"><b>A4</b> Find the answer key further down the Study Guide. Did yours match?</span></li></ol>
+<figure class="shot"><img src="img/w9_6.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 6 · Screenshot 6</div>'"><figcaption><span lang="ja">学習ガイドの例：「ショートアンサー・クイズ」。生成したレポートは、画面いっぱいに開きます。「ノートブックに戻る」で戻ります。</span><span lang="en">Study Guide example: the short-answer quiz. The report opens full screen; use the back button to return to the notebook.</span></figcaption></figure>
+<div class="hint"><p lang="ja">テンプレートの右上の<b>鉛筆マーク</b>を押すと、そのテンプレートの「説明」が見られます。見るだけで、そのまま「生成」してかまいません。</p><p lang="en">Click the <b>pencil</b> on a template to see its description. You can just look and then click Generate.</p></div>
+</section>
+
+<section id="partB">
+<p class="label"><span lang="ja">パートB</span><span lang="en">PART B</span></p>
+<h2><span lang="ja">概要説明資料</span><span lang="en">Briefing Doc</span> <span class="pill"><span lang="ja">6分</span><span lang="en">6 min</span></span></h2>
+<ol class="steps"><li><span lang="ja">「レポート」→「ドキュメント」→「概要説明資料」を選んで、日本語か英語で生成する。</span><span lang="en">Reports → Document → Briefing Doc, in English or Japanese, then Generate.</span></li><li><span lang="ja"><b>B1</b> P1〜P6に ○ か × をつける。</span><span lang="en"><b>B1</b> Tick ○ or × for P1–P6.</span></li><li><span lang="ja"><b>B2</b> 概要説明資料にあって、学習ガイドにないものを1つ書く。</span><span lang="en"><b>B2</b> Write one thing that is in the Briefing Doc but not in the Study Guide.</span></li></ol>
+</section>
+
+<section id="partC">
+<p class="label"><span lang="ja">パートC</span><span lang="en">PART C</span></p>
+<h2><span lang="ja">独自に作成したレポート</span><span lang="en">Create Your Own</span> <span class="pill"><span lang="ja">10分</span><span lang="en">10 min</span></span></h2>
+<p lang="ja">今度は、どんなレポートがほしいかを自分で説明します。全員、下の同じ説明を使います。</p><p lang="en">This time you describe the report you want. Everyone uses the same description below.</p>
+<ol class="steps"><li><span lang="ja">「レポート」→「ドキュメント」→「独自に作成」を選ぶ。</span><span lang="en">Reports → Document → Create Your Own.</span></li><li><span lang="ja">言語を選んで、下の説明を「コピー」して、説明の欄に貼る。そして生成する。</span><span lang="en">Choose the language, copy the description below (English version), paste it into the box, and Generate.</span></li></ol>
+<div class="copyrow"><b><span lang="ja">説明（コピーして貼る）</span><span lang="en">Description (copy and paste)</span></b>
+<div class="copybox" lang="ja"><code id="desc">日本語で。大学1年生向けに、南海トラフ地震の発生確率と被害想定を説明してください。数字を書くときは、それが「いつの時点」の数字か、「どんな条件」の数字かを必ず書いてください。それぞれの数字のあとに、出典（資料の名前とページ）を（ ）で書いてください。</code><button class="copy" data-t="desc">コピー</button></div>
+<div class="copybox" lang="en"><code id="desc_en">In English. For first-year university students, explain the probability and the damage estimates of a Nankai Trough earthquake. When you give a number, always say as of when it is and under what conditions. After each number, give the source (document name and page) in brackets.</code><button class="copy" data-t="desc_en">Copy</button></div>
+<p lang="ja" class="meta">英語でレポートを作りたい人は、English のタブにある英語の説明を使ってください。</p>
+<p lang="en" class="meta">Want a Japanese report? Use the Japanese description on the 日本語 tab. Either language is fine.</p></div>
+<figure class="shot"><img src="img/w9_5.png" alt="" onerror="this.outerHTML='<div class=miss>スクリーンショット 5 · Screenshot 5</div>'"><figcaption><span lang="ja">「独自に作成」の画面：説明の欄に貼る。</span><span lang="en">Create Your Own: paste into the description box.</span></figcaption></figure>
+<ol class="steps"><li><span lang="ja"><b>C1</b> P1〜P6に ○ か × をつける。</span><span lang="en"><b>C1</b> Tick ○ or × for P1–P6.</span></li><li><span lang="ja"><b>C2</b> このレポートで、数字の「時点」か「条件」が書いてある文を1つコピーする（なければ「なし」）。</span><span lang="en"><b>C2</b> Copy one sentence from this report that gives the date or condition of a number (if none, write "none").</span></li></ol>
+</section>
+
+<section id="partD">
+<p class="label"><span lang="ja">パートD</span><span lang="en">PART D</span></p>
+<h2><span lang="ja">出典を見て、元の資料を確かめる</span><span lang="en">Follow the references to the original source</span> <span class="pill"><span lang="ja">8分</span><span lang="en">8 min</span></span></h2>
+<p lang="ja">レポートには、クリックできる引用の番号がありません。パートCの説明では、数字のあとに<b>出典（資料の名前とページ）</b>を書くように頼みました。その出典を見て、PDFを開いて確かめます。</p><p lang="en">Reports have no clickable citation numbers. In Part C you asked for the <b>source (document name and page)</b> after each number. Use those references and open the PDF to check.</p>
+<div class="card"><h3><span lang="ja">D1　確率（P1）</span><span lang="en">D1 The probability (P1)</span></h3>
+<ol class="steps"><li><span lang="ja">(a) 独自に作成したレポートは、確率の出典をどう書いていた？（資料名・ページ。なければ「なし」）</span><span lang="en">(a) What reference did your Create Your Own report give for the probability? (document and page; if none, write "none")</span></li><li><span lang="ja">(b)「気象台 一口メモ」では、この確率は「いつの時点」の数字？ 資料の言葉をそのまま写す（英語に訳してもよい）。</span><span lang="en">(b) In the JMA memo, the probabilities are as of what date? Copy the source's words, or translate them into English.</span></li><li><span lang="ja">(c) その時点が書いてあったのは、どのレポート？ あてはまるものを全部チェックする。</span><span lang="en">(c) Which reports gave that date? Tick every one that fits.</span></li></ol></div>
+<div class="card"><h3><span lang="ja">D2　約298,000人（P4）</span><span lang="en">D2 About 298,000 deaths (P4)</span></h3>
+<ol class="steps"><li><span lang="ja">(a) 独自に作成したレポートは、約298,000人の出典をどう書いていた？（資料名・ページ。なければ「なし」）</span><span lang="en">(a) What reference did your Create Your Own report give for about 298,000? (document and page; if none, write "none")</span></li><li><span lang="ja">(b)「内閣府 被害想定」の表（ページ番号19）では、約298,000人は、どの季節と時間のケース？</span><span lang="en">(b) In the Cabinet Office table (page number 19), which season and time of day is the about-298,000 case?</span></li><li><span lang="ja">(c) その条件が書いてあったのは、どのレポート？ あてはまるものを全部チェックする。</span><span lang="en">(c) Which reports gave that condition? Tick every one that fits.</span></li></ol></div>
+<div class="hint"><p lang="ja">出典のページが合っていないこともあります。そのときも、PDFで正しい場所を探します。</p><p lang="en">The page in the reference may be wrong. If so, find the right place in the PDF.</p></div>
+</section>
+
+<section id="submit">
+<p class="label"><span lang="ja">提出</span><span lang="en">SUBMIT</span></p>
+<h2><span lang="ja">解答用紙を提出する</span><span lang="en">Submit the answer sheet</span> <span class="pill"><span lang="ja">3分</span><span lang="en">3 min</span></span></h2>
+<ol class="steps"><li><span lang="ja">ファイル名を変える（第9回のTech授業・あなたのファイルとわかる名前）。</span><span lang="en">Rename the file so the teacher can tell it is your Week 9 Tech submission.</span></li><li><span lang="ja">Canvasの課題に W9ClassTask.docx をアップロードする。</span><span lang="en">Upload W9ClassTask.docx to the Canvas assignment.</span></li></ol>
+<h3><span lang="ja">点数</span><span lang="en">Points</span></h3>
+<table><tr><th><span lang="ja">パート</span><span lang="en">Part</span></th><th>A</th><th>B</th><th>C</th><th>D</th><th><span lang="ja">合計</span><span lang="en">Total</span></th></tr>
+<tr><td><span lang="ja">点</span><span lang="en">Points</span></td><td>3</td><td>2</td><td>2</td><td>3</td><td><b>10</b></td></tr></table>
+<div class="credit">
+<p><span lang="ja">資料</span><span lang="en">Sources</span></p>
+<p><span lang="ja">大阪府 南海トラフ地震対応強化策検討委員会「中間とりまとめ」（2019年1月）</span><span lang="en">Osaka Prefecture, interim report (January 2019)</span> <a href="https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf">https://www.pref.osaka.lg.jp/documents/32612/shiryou1-1.pdf</a></p>
+<p><span lang="ja">大阪管区気象台「気象台 一口メモ No.244」（2025年9月）</span><span lang="en">Osaka Regional Headquarters, JMA, memo No. 244 (September 2025)</span> <a href="https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf">https://www.jma-net.go.jp/osaka/jishinkazan/hitokuchi/244_Long-termEvalution-NankaiTrough_202509.pdf</a></p>
+<p><span lang="ja">内閣府「南海トラフ巨大地震の被害想定について」（令和7年3月）</span><span lang="en">Cabinet Office, Nankai Trough damage estimate (March 2025)</span> <a href="https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf">https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf</a></p>
+</div>
+</section>
+
+</main>
+<script>
+function setLang(l){document.body.classList.toggle('lang-en',l==='en');document.documentElement.lang=l==='en'?'en':'ja';
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('w9lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{const s=localStorage.getItem('w9lang');if(s)setLang(s)}catch(e){}
+document.querySelectorAll('textarea[id]').forEach(t=>{try{const v=localStorage.getItem('w9_'+t.id);if(v)t.value=v}catch(e){}
+ t.addEventListener('input',()=>{try{localStorage.setItem('w9_'+t.id,t.value)}catch(e){}})});
+document.querySelectorAll('input[type=checkbox][id]').forEach(c=>{try{c.checked=localStorage.getItem('w9_'+c.id)==='1'}catch(e){}
+ c.addEventListener('change',()=>{try{localStorage.setItem('w9_'+c.id,c.checked?'1':'0')}catch(e){};renderAll()})});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const val=k=>{const e=document.getElementById(k);return e?e.value.trim():''};
+const TS='border-collapse:collapse;font-size:10.5pt;font-family:Yu Gothic,Meiryo,sans-serif';
+const CS='border:1px solid #8A96A8;padding:4px 6px;vertical-align:top';
+function cellsOf(r){return r.keys.map(k=>Array.isArray(k)?k.filter(x=>{const c=document.getElementById(x[0]);return c&&c.checked}).map(x=>x[1]).join('、'):val(k))}
+function build(p,forCopy){let h='<table style="'+TS+';width:100%">'+(p.widths?'<colgroup>'+p.widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup>':''),t=p.cols.join('\t')+'\n';
+ h+='<tr>'+p.cols.map(c=>'<th style="'+CS+';background:#DCEDEF;color:#1F2A44">'+esc(c)+'</th>').join('')+'</tr>';
+ p.rows.forEach(r=>{const cells=cellsOf(r);
+  h+='<tr><th style="'+CS+';background:#EAF0F4;color:#1F2A44;text-align:left">'+esc(r.label)+'</th>'+cells.map(c=>c?'<td style="'+CS+'">'+esc(c)+'</td>':(forCopy?'<td style="'+CS+'"></td>':'<td style="'+CS+'" class="empty">—</td>')).join('')+'</tr>';
+  t+=r.label+'\t'+cells.map(c=>c.replace(/\n/g,' ')).join('\t')+'\n'});
+ return {h:h+'</table>',t}}
+function renderAll(){(window.W8SUM||[]).forEach(p=>{const d=document.getElementById('prev_'+p.id);if(d)d.innerHTML=build(p,false).h})}
+document.querySelectorAll('textarea[id]').forEach(t=>t.addEventListener('input',renderAll));
+renderAll();
+document.querySelectorAll('.copy[data-part]').forEach(b=>b.addEventListener('click',async()=>{
+ const p=(window.W8SUM||[]).find(x=>x.id===b.dataset.part);const o=b.innerHTML;const r=build(p,true);
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([r.h],{type:'text/html'}),'text/plain':new Blob([r.t],{type:'text/plain'})})])}
+ catch(e){const tmp=document.createElement('div');tmp.innerHTML=r.h;tmp.style.position='fixed';tmp.style.left='-9999px';document.body.appendChild(tmp);
+  const rg=document.createRange();rg.selectNodeContents(tmp);const s=getSelection();s.removeAllRanges();s.addRange(rg);document.execCommand('copy');s.removeAllRanges();tmp.remove()}
+ b.classList.add('done');b.innerHTML='✓ '+(document.body.classList.contains('lang-en')?'Copied':'コピーしました');setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1800)}));
+document.querySelectorAll('.copy[data-t]').forEach(b=>b.addEventListener('click',async()=>{
+ const el=document.getElementById(b.dataset.t);
+const t=('value' in el)?el.value:el.innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.t));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+ b.classList.add('done');const o=b.innerHTML;b.innerHTML='✓';setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1500)}));
+</script>
+</body>
+</html>
