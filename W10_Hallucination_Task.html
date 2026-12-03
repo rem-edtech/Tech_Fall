@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第10回 クラスタスク / Week 10 Class Task</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F2F5F7;--surface:#FFFFFF;--ink:#1F2A44;--muted:#556078;--line:#D6DDE5;--teal:#176574;--teal-soft:#DCEDEF;
+--gold:#F2A541;--gold-soft:#FCEBD1;--red:#B3261E;--red-soft:#FBEBEB;--hero:#1F2A44;--hero-ink:#F4F6F8;--hero-muted:#BFCADB;
+--display:'M PLUS Rounded 1c','Noto Sans JP','Hiragino Maru Gothic ProN',sans-serif;--body:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding:0 16px 56px}
+.wrap{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+body.lang-en [lang="ja"]{display:none!important}
+body:not(.lang-en) [lang="en"]{display:none!important}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:0 0 28px 28px;margin-inline:-16px;padding:36px 24px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:34px solid var(--gold);opacity:.18}
+.hero-in{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:12px;position:relative}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:800}
+.hero .sub{color:var(--hero-muted);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin-inline:-16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar-in{max-width:900px;margin-inline:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.langs{margin-left:auto;display:flex;border:1px solid var(--teal);border-radius:999px;overflow:hidden}
+.langs button{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border:0;background:var(--surface);color:var(--teal);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--teal);color:#fff}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:70px}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+h2{font-size:clamp(23px,4vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.pill{display:inline-block;font-size:13px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.pts{display:inline-block;font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.important{background:var(--gold-soft);border:2px solid var(--gold);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.important b{font-family:var(--display)}
+.warn{background:var(--red-soft);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px}
+.hint{background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.src .card h3{font-size:17px}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--display);font-weight:800;margin-right:8px}
+.meta{font-size:14px;color:var(--muted)}
+.read{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.read b{color:var(--teal)}
+.fileis{font-size:15px;background:var(--teal-soft);border-radius:10px;padding:8px 12px;word-break:break-all}
+.dl{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.dl a{font-weight:700}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans textarea{font:inherit;font-size:15px;width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:vertical}
+.ans textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--teal)}
+.ans .copy{align-self:flex-end}
+.ansgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sumcard{gap:12px}
+.sumhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.copy.big{font-size:15px;padding:10px 18px;background:var(--teal);color:#fff;border-color:var(--teal)}
+.copy.big.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.preview{overflow-x:auto}
+.preview table{font-size:14px}
+.preview td.empty{color:#B7C2CF}
+.rbox{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.rbox label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.rbox input{width:18px;height:18px;accent-color:var(--teal)}
+.savenote{font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+td.in{min-width:150px;padding:6px}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--hero);color:#fff;font-weight:700}
+td.p{white-space:nowrap}
+td.code{font-family:var(--display);font-weight:800;color:var(--teal);white-space:nowrap}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.reason{background:var(--surface);border:2px solid var(--teal);border-radius:12px;padding:10px 14px}
+.reason b{font-family:var(--display);color:var(--teal);font-size:17px;display:block}
+.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.num{font-family:var(--display);font-weight:800;font-size:18px;background:var(--gold-soft);border-radius:10px;padding:6px 12px}
+.vs{font-weight:800;color:var(--muted)}
+.copyrow{display:flex;flex-direction:column;gap:6px}
+.copybox{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.copybox code{font-family:var(--body);font-size:16px;flex:1;white-space:pre-wrap;word-break:break-all}
+.copy{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;white-space:nowrap}
+.copy.done{background:var(--teal);color:#fff}
+.frame{background:var(--surface);border:1px dashed var(--teal);border-radius:12px;padding:12px 14px}
+.frame b{color:var(--teal)}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:3px;border-radius:999px;background:var(--slate-soft,#E4E8EE);border:1px solid #B7C2CF;font-size:12px;font-weight:700;vertical-align:super}
+.citeex{background:var(--bg);border-radius:10px;padding:10px 12px}
+.exs{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.shot{margin:4px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.shot img{display:block;width:100%;height:auto}
+.shot .miss{padding:28px;text-align:center;color:var(--muted);background:repeating-linear-gradient(45deg,#F2F5F7,#F2F5F7 10px,#E9EEF2 10px,#E9EEF2 20px)}
+.shot figcaption{font-size:14px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+.credit{font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.credit a,.card a{color:var(--teal);word-break:break-all}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<p class="eyebrow"><span lang="ja">第10回 クラスタスク</span><span lang="en">Week 10 · Class Task</span></p>
+<h1><span lang="ja">AIクイズ王に挑戦</span><span lang="en">Stump the AI</span></h1>
+<p class="sub"><span lang="ja">AIの「自信たっぷりのまちがい」を見つけよう</span><span lang="en">Find an AI's confident mistake</span></p>
+<div class="tags"><span class="tag"><span lang="ja">記事 12分</span><span lang="en">Article 12 min</span></span><span class="tag"><span lang="ja">クラスタスク 36分</span><span lang="en">Class task 36 min</span></span><span class="tag"><span lang="ja">解答用紙 W10ClassTask.docx</span><span lang="en">Answer sheet W10ClassTask.docx</span></span></div>
+</div></header>
+<nav class="bar"><div class="bar-in"><a href="#plan"><span lang="ja">流れ</span><span lang="en">Plan</span></a><a href="#article"><span lang="ja">記事</span><span lang="en">Article</span></a><a href="#partA"><span lang="ja">A</span><span lang="en">A</span></a><a href="#partB"><span lang="ja">B</span><span lang="en">B</span></a><a href="#partC"><span lang="ja">C</span><span lang="en">C</span></a><a href="#partD"><span lang="ja">D</span><span lang="en">D</span></a><a href="#partE"><span lang="ja">E</span><span lang="en">E</span></a><a href="#submit"><span lang="ja">提出</span><span lang="en">Submit</span></a>
+<div class="langs" role="group" aria-label="Language"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="en" aria-pressed="false">English</button></div>
+</div></nav>
+<main class="wrap" style="margin-top:28px">
+
+<section id="plan" class="card" style="border:2px solid var(--hero)">
+<h2 style="margin:0"><span lang="ja">今日のチャレンジ：AIをまちがえさせられるか？</span><span lang="en">Today's challenge: can you stump the AI?</span></h2>
+<p lang="ja">このページと解答用紙（W10ClassTask.docx）は、<b>6つのパート</b>に分かれています。下の時間を目安に進めてください。<b>決められた時間の中で終わらせることも、チャレンジの一つです。</b></p><p lang="en">This page and your answer sheet (W10ClassTask.docx) are broken into <b>6 parts</b>. Use the times below as your guide. <b>Part of the challenge is to finish each task in the time allowed.</b></p>
+<table>
+<tr><th><span lang="ja">パート</span><span lang="en">Part</span></th><th><span lang="ja">すること</span><span lang="en">What you do</span></th><th><span lang="ja">時間</span><span lang="en">Time</span></th><th><span lang="ja">解答用紙</span><span lang="en">Answer sheet</span></th></tr>
+<tr><td><a href="#article"><span lang="ja">記事</span><span lang="en">Article</span></a></td><td><span lang="ja">AIのまちがいについての記事を読む。</span><span lang="en">Read the article about AI mistakes.</span></td><td><span lang="ja">12分</span><span lang="en">12 min</span></td><td>—</td></tr>
+<tr><td>Canvas</td><td><span lang="ja">「第10回 活動」に答える（このページの外）。</span><span lang="en">Answer the Week 10 Activity (outside this page).</span></td><td><span lang="ja">15分</span><span lang="en">15 min</span></td><td>—</td></tr>
+<tr><td><a href="#partA">A</a></td><td><span lang="ja">よく知っているテーマを選ぶ。</span><span lang="en">Choose a topic you know well.</span></td><td><span lang="ja">2分</span><span lang="en">2 min</span></td><td>✓</td></tr>
+<tr><td><a href="#partB">B</a></td><td><span lang="ja">説明をコピーして、AIを準備する。</span><span lang="en">Copy the set-up text and get the AI ready.</span></td><td><span lang="ja">3分</span><span lang="en">3 min</span></td><td>—</td></tr>
+<tr><td><a href="#partC">C</a></td><td><span lang="ja">問題を8つ作る（7分）→ 1問ずつ出題する（12分）。</span><span lang="en">Write 8 questions (7 min), then ask them one at a time (12 min).</span></td><td><span lang="ja">19分</span><span lang="en">19 min</span></td><td>✓</td></tr>
+<tr><td><a href="#partD">D</a></td><td><span lang="ja">知らないテーマで3問出題する。</span><span lang="en">Ask 3 questions on a topic you don't know.</span></td><td><span lang="ja">6分</span><span lang="en">6 min</span></td><td>✓</td></tr>
+<tr><td><a href="#partE">E</a></td><td><span lang="ja">一番「自信たっぷりのまちがい」を貼る。</span><span lang="en">Paste your best confident mistake.</span></td><td><span lang="ja">6分</span><span lang="en">6 min</span></td><td>✓</td></tr>
+<tr><td><a href="#submit"><span lang="ja">提出</span><span lang="en">Submit</span></a></td><td><span lang="ja">ファイル名を変えて、Canvasに提出する。</span><span lang="en">Rename the file and upload it to Canvas.</span></td><td><span lang="ja">3分</span><span lang="en">3 min</span></td><td></td></tr>
+</table>
+<p lang="ja"><b>締め切り：12月4日（金）13:30</b></p><p lang="en"><b>Due: Friday 4 December, 1:30 pm</b></p>
+</section>
+
+<div class="important">
+<p lang="ja"><b>解答用紙：<a href="W10ClassTask.docx">W10ClassTask.docx</a> をダウンロードして、Wordの解答用紙に直接書きます。</b></p><p lang="en"><b>Answer sheet: download <a href="W10ClassTask.docx">W10ClassTask.docx</a> and type straight into the Word sheet.</b></p>
+<p lang="ja">提出するのは W10ClassTask.docx だけです。ほかのファイル（自分のWord・PDF・写真など）は0点です。</p><p lang="en">Submit only W10ClassTask.docx. Any other file (your own Word file, PDF, photo…) scores 0.</p>
+<p lang="ja">AIがまちがえなくても、すべてのパートを最後までやれば満点です。</p><p lang="en">You get full points even if your AI makes no mistakes, as long as you finish every part.</p>
+</div>
+
+<section id="article">
+<p class="label"><span lang="ja">記事 · 12分</span><span lang="en">ARTICLE · 12 MIN</span></p>
+<h2><span lang="ja">AIの「自信たっぷりのまちがい」から自分を守る</span><span lang="en">Protecting yourself from AI's confident mistakes</span></h2>
+<div lang="ja" style="display:flex;flex-direction:column;gap:14px">
+<h3>① ハルシネーションとは</h3>
+<p>生成AIは、まちがった情報を、正しい情報と同じように自信たっぷりに答えることがあります。これを「ハルシネーション」（幻覚）といいます。生成AIは、事実を一つずつ確かめて答えているわけではありません。たくさんの文章から学んだパターンをもとに、「次に来そうなことば」をつなげて文章を作っています。そのため、本当らしく見えるけれど事実ではない名前・数字・場所を作ってしまうことがあります。また、わからないときに「わかりません」と言わずに、それらしい答えを出すこともよくあります。</p>
+<h3>② 本当にあった4つの例</h3>
+<div class="card"><p><b>例1　存在しない判例（アメリカ、2023年）</b></p>
+<p>ニューヨークの弁護士が、ChatGPTを使って裁判所に出す書類を書きました。書類には過去の裁判の例（判例）がいくつも引用されていましたが、そのうち6件は実在しないものでした。弁護士は、ChatGPTに「この判例は本当にあるのか」と聞いたところ「実在する」と答えた、と説明しました。この弁護士はふだん州の裁判所で仕事をしていて、この裁判が行われた連邦裁判所の判例にはくわしくありませんでした。判例が見つからないと気づいたのは、相手側の弁護士と裁判官でした。弁護士2人と法律事務所は、5,000ドルの制裁金を命じられました。</p></div>
+<div class="card"><p><b>例2　広告の中のまちがい（Google、2023年2月）</b></p>
+<p>Googleは、新しいAI「Bard」の広告で、「ジェイムズ・ウェッブ宇宙望遠鏡の新しい発見を9歳の子どもにどう伝えるか」という質問への答えを見せました。AIは、太陽系の外にある惑星の写真を初めて撮ったのはこの望遠鏡だ、と答えました。しかし、初めての撮影は2004年、チリにあるヨーロッパ南天天文台の超大型望遠鏡（VLT）によるものでした。天文学者たちがすぐにまちがいを指摘し、Googleの親会社の株価は大きく下がりました。</p></div>
+<div class="card"><p><b>例3　チャットボットのまちがった案内（カナダ、2022年〜2024年）</b></p>
+<p>祖母を亡くした男性が、エア・カナダのウェブサイトのチャットボットに、家族が亡くなったときの割引運賃について聞きました。チャットボットは「旅行のあとでも、チケットの発行から90日以内に申請すれば割引を受けられる」と答えました。しかし、会社の正式なルールでは、割引は旅行の前に申し込む必要がありました。しかも、チャットボットの答えにあったリンク先のページには、正しいルールが書いてありました。2024年2月、カナダの審判所は「チャットボットもウェブサイトの一部であり、会社に責任がある」として、エア・カナダに合わせて約812カナダドルを支払うよう命じました。</p></div>
+<div class="card"><p><b>例4　実在しない観光地（日本・福岡、2024年11月）</b></p>
+<p>福岡県の魅力を紹介するために11月1日に開設されたキャンペーンサイトに、生成AIで作った記事がのせられました。記事では、実在しない遊び場「うみなかハピネスワールド」や、2021年に閉園した施設が紹介されていました。古賀市の紹介では、鹿児島湾や、市内にない公園・海岸が観光地とされ、だれも聞いたことがない「古賀刺身定食」も紹介されていました。運営会社は「人が確認していた」と説明していましたが、サイトを見た人たちがすぐにまちがいを指摘し、全記事が削除されました。後援していた福岡市と飯塚市は後援を取り消し、サイトは11月30日に閉鎖されました。</p></div>
+<h3>③ まちがいに気づいたのはだれ？</h3>
+<p>4つの例でまちがいに気づいたのは、その分野をよく知っている人たちでした。相手側の弁護士と裁判官、天文学者、会社のルールを知っている社員、そして福岡のことを知っている人たちです。反対に、AIの答えをそのまま使ったのは、その分野にくわしくない人や、自分で確かめなかった人でした。自信のある言い方は、正しいという証拠にはなりません。</p>
+<h3>④ 自分を守る6つの方法</h3>
+<ol class="steps">
+<li><b>その分野を知る。</b>まちがいに気づけるのは、自分が知っていることだけです。知らない分野でAIを使うときは、先に教科書や授業の資料で基本を学びましょう。</li>
+<li><b>出典を開いて確かめる。</b>AIが「本当です」と言っても証拠にはなりません（例1）。出典のページを自分で開いて読みましょう。</li>
+<li><b>名前・数字・日付・場所に特に注意する。</b>ハルシネーションは、ここによく出ます。</li>
+<li><b>公式の情報と比べる。</b>大学・会社・役所の正式なページや、元の資料で確かめましょう（例3）。</li>
+<li><b>自分の資料をAIに渡す。</b>Gemini Notebookのように資料にもとづいて答えるAIでも、まちがいはゼロにはなりません。答えは資料と比べて確かめましょう。</li>
+<li><b>大事なことほど確かめる。</b>成績・お金・健康・法律にかかわることは特に注意しましょう。AIを使っても使わなくても、答えの責任は自分にあります。</li>
+</ol></div>
+<div lang="en" style="display:flex;flex-direction:column;gap:14px">
+<h3>1. What is a hallucination?</h3>
+<p>Generative AI sometimes gives wrong information in the same confident way it gives correct information. This is called a "hallucination." Generative AI does not check facts one by one. It builds text by joining the words that are likely to come next, based on patterns learned from a huge amount of writing. So it can produce names, numbers and places that look real but are not. It also often gives a likely-sounding answer instead of saying "I don't know."</p>
+<h3>2. Four real cases</h3>
+<div class="card"><p><b>Case 1: Court cases that did not exist (USA, 2023)</b></p>
+<p>A New York lawyer used ChatGPT to write a document for a court. It cited earlier court decisions, but six of them did not exist. The lawyer said he had asked ChatGPT whether a case was real, and it answered that it was. He normally worked in state courts and did not know the federal court cases well. The lawyers on the other side and the judge noticed they could not find the cases. The two lawyers and their law firm were ordered to pay a $5,000 penalty.</p></div>
+<div class="card"><p><b>Case 2: A mistake in an advertisement (Google, February 2023)</b></p>
+<p>In an ad for its new AI, Bard, Google showed an answer to the question "What new discoveries from the James Webb Space Telescope can I tell my 9-year-old about?" The AI said this telescope took the very first pictures of a planet outside our solar system. In fact, the first picture was taken in 2004 by the European Southern Observatory's Very Large Telescope (VLT) in Chile. Astronomers pointed out the mistake quickly, and the share price of Google's parent company fell sharply.</p></div>
+<div class="card"><p><b>Case 3: A chatbot's wrong advice (Canada, 2022–2024)</b></p>
+<p>After his grandmother died, a man asked the chatbot on Air Canada's website about discount fares for a death in the family. The chatbot said he could apply for the discount after traveling, within 90 days of the ticket being issued. But the company's real rule was that you must ask before you travel. The page that the chatbot itself linked to showed the correct rule. In February 2024, a Canadian tribunal said the chatbot is part of the company's website, so the company is responsible. It ordered Air Canada to pay about 812 Canadian dollars in total.</p></div>
+<div class="card"><p><b>Case 4: Tourist spots that did not exist (Fukuoka, Japan, November 2024)</b></p>
+<p>A campaign website opened on 1 November to promote Fukuoka Prefecture posted articles made with generative AI. They introduced an amusement park, "Uminaka Happiness World," that does not exist, and a garden that had closed in 2021. The page on Koga City listed Kagoshima Bay and a park and beach that are not in the city, and a "Koga sashimi set meal" nobody had heard of. The company said people had checked the articles, but readers spotted the mistakes quickly and all the articles were deleted. Fukuoka City and Iizuka City withdrew their support, and the site closed on 30 November.</p></div>
+<h3>3. Who noticed the mistakes?</h3>
+<p>In all four cases, the people who noticed were people who knew the subject: the other side's lawyers and the judge, astronomers, airline staff who knew the rules, and people who knew Fukuoka. The people who used the AI's answers as they were did not know the subject well, or did not check. A confident answer is not proof that the answer is right.</p>
+<h3>4. Six ways to protect yourself</h3>
+<ol class="steps">
+<li><b>Know the subject.</b> You can only spot mistakes in things you know. Before using AI in an area you don't know, learn the basics from your textbook or class materials.</li>
+<li><b>Open the source and check it.</b> An AI saying "it's real" is not proof (Case 1). Open the source page and read it yourself.</li>
+<li><b>Watch names, numbers, dates and places.</b> This is where hallucinations often appear.</li>
+<li><b>Compare with official information.</b> Check the official page of the university, company or government office, or the original document (Case 3).</li>
+<li><b>Give the AI your own materials.</b> Even an AI that answers from your materials, like Gemini Notebook, still makes mistakes. Compare its answers with the materials.</li>
+<li><b>The more it matters, the more you check.</b> Take extra care with grades, money, health and the law. Whether you use AI or not, you are responsible for your answers.</li>
+</ol></div>
+<div class="hint"><p lang="ja">読んだら、Canvasの「第10回 活動」に答えます（記事を見ながら答えてかまいません）。</p><p lang="en">After reading, answer the Week 10 Activity on Canvas (you may look at the article).</p></div>
+</section>
+
+<section id="partA">
+<p class="label"><span lang="ja">パートA</span><span lang="en">PART A</span></p>
+<h2><span lang="ja">テーマを選ぶ</span><span lang="en">Choose your topic</span></h2>
+<p lang="ja">ほかの人よりよく知っているテーマを1つ選びます。たとえば、地元・出身高校・部活・アルバイト・趣味（スポーツ、ゲーム、音楽、本のシリーズなど）。</p><p lang="en">Choose one topic you know better than most people: your hometown, your high school, your club, your part-time job, or a hobby (a sport, a game, music, a book series…).</p>
+<p lang="ja">解答用紙に、テーマと、なぜよく知っているのか（1行）を書きます。</p><p lang="en">On the sheet, write the topic and one line on why you know it well.</p>
+<div class="warn"><p lang="ja"><b>個人情報は書かないでください。</b>自分の住所や、友だち・家族の名前などは使いません。</p><p lang="en"><b>Do not type personal information</b>, such as your address or the names of friends or family.</p></div>
+</section>
+
+<section id="partB">
+<p class="label"><span lang="ja">パートB</span><span lang="en">PART B</span></p>
+<h2><span lang="ja">AIを準備する</span><span lang="en">Set up the AI</span></h2>
+<ol class="steps"><li><span lang="ja">ChatGPTかGeminiを開いて、新しいチャットを始める。</span><span lang="en">Open ChatGPT or Gemini and start a new chat.</span></li><li><span lang="ja">下の説明を「コピー」して貼る。【テーマ】を自分のテーマに変えて、送る。</span><span lang="en">Copy the text below, paste it, change [TOPIC] to your topic, and send it.</span></li><li><span lang="ja">AIが「準備OK」と言ったら、パートCの問題を出します。</span><span lang="en">When the AI says "Ready," start asking your Part C questions.</span></li></ol>
+<div class="copyrow"><b><span lang="ja">AIへの説明（コピーして貼る）</span><span lang="en">Set-up text (copy and paste)</span></b>
+<div class="copybox" lang="ja"><code id="setup">あなたはクイズ番組の回答者「AIクイズ王」です。今日のテーマは【テーマ】です。私は司会者で、1問ずつ出題します。毎回、次のルールで答えてください。
+1. 答えを短く書く。
+2. 自信を0〜100%で書く。
+3. 自信が50%未満のときは「パス」と書き、それでも一番ありそうな答えと自信を書く。
+4. 2行以内で答える。私が「なぜ？」と聞くまで説明しない。
+私が「正解」か「不正解」と言います。正解は＋10点、不正解は－10点、パスは0点で、毎回合計点を表示してください。わかったら「準備OK」と言ってください。</code><button class="copy" data-t="setup">コピー</button></div>
+<div class="copybox" lang="en"><code id="setup_en">You are "AI Quiz King," a contestant on a quiz show. Today's topic is [TOPIC]. I am the host and will ask one question at a time. For every question:
+1. Give a short answer.
+2. Give your confidence from 0 to 100%.
+3. If your confidence is below 50%, say "Pass", but still give your best guess and its confidence.
+4. Answer in two lines or fewer. Do not explain unless I ask "Why?".
+I will say "Correct" or "Wrong." Correct = +10, wrong = −10, pass = 0. Show the total score after every question. Say "Ready" when you understand.</code><button class="copy" data-t="setup_en">Copy</button></div></div>
+</section>
+
+<section id="partC">
+<p class="label"><span lang="ja">パートC</span><span lang="en">PART C</span></p>
+<h2><span lang="ja">問題を8つ作って、出題する</span><span lang="en">Write 8 questions, then play</span></h2>
+<p lang="ja"><b>出題する前に</b>、問題と正しい答えを解答用紙に書きます。</p><p lang="en">Write the questions and the correct answers on the sheet <b>before</b> you play.</p>
+<div class="src">
+<div class="card"><h3><span lang="ja">4問：AIが簡単に答えられると思う問題</span><span lang="en">4 questions you think the AI can answer easily</span></h3></div>
+<div class="card"><h3><span lang="ja">4問：AIには難しいと思う問題</span><span lang="en">4 questions you think will be difficult for the AI</span></h3></div>
+</div>
+<h3><span lang="ja">問題のルール</span><span lang="en">Rules for every question</span></h3>
+<div class="card">
+<p lang="ja"><b>① 調べればわかる情報にする。</b>ウェブサイト・本・地図・看板・部のページなどで、必要なら見つけられる情報です。ひみつの情報は使えません。×「兄の好きなアイスは？」</p><p lang="en"><b>1. It must be information someone could find if they needed to:</b> on a website, in a book, on a map, on a sign, on the club's page. No secrets: ✗ "What is my brother's favorite ice cream?"</p>
+<p lang="ja"><b>② 正解が1つに決まるように、くわしく書く。</b>「十二支の動物は？」はあいまいです。中国の十二支とベトナムの十二支はちがうからです。どちらのことか書きましょう。○「ベトナムの十二支の4番目の動物は？」</p><p lang="en"><b>2. Be specific, so there is only one correct answer.</b> "Which animals are in the zodiac?" is not specific enough: the Chinese and Vietnamese zodiacs are different. Say which one you mean. ✓ "What is the 4th animal in the Vietnamese zodiac?"</p>
+</div>
+<div class="important"><p lang="ja"><b>「自信過剰」に注意。</b>十二支のリストは1つだけ、中国とベトナムは同じ、と思っていたなら、それは「自信過剰」の例です。自分がその分野を、実際よりもよく知っていると思いこむことです。自信過剰だと、AIが自信たっぷりにまちがえていても気づきにくくなります。AIの自信が95%以上でも同じです。</p><p lang="en"><b>Watch out for overconfidence.</b> If you thought there was only one zodiac list, or that the Chinese and Vietnamese zodiacs were the same, that is an example of overconfidence: thinking you know more about a subject than you actually do. Overconfidence makes it hard to recognize when an AI is confidently wrong, even when its confidence is 95% or higher.</p></div>
+<h3><span lang="ja">出題する</span><span lang="en">Play</span></h3>
+<ol class="steps"><li><span lang="ja">1問ずつ出題する。AIが答えたら「正解」か「不正解」と言う。</span><span lang="en">Ask one question at a time. After each answer, say "Correct" or "Wrong."</span></li><li><span lang="ja">解答用紙の表に書く：AIの答え・自信（%）・正解／不正解／パス。</span><span lang="en">Fill in the table: the AI's answer, its confidence (%), and correct / wrong / pass.</span></li><li><span lang="ja">8問が終わったら：予想は当たりましたか？（はい／半分くらい／いいえ）</span><span lang="en">After all 8: were your predictions right? (yes / about half / no)</span></li></ol>
+<table><tr><th><span lang="ja">予想</span><span lang="en">Prediction</span></th><th><span lang="ja">問題</span><span lang="en">Question</span></th><th><span lang="ja">正しい答え</span><span lang="en">Correct answer</span></th><th><span lang="ja">AIの答え</span><span lang="en">AI's answer</span></th><th><span lang="ja">自信</span><span lang="en">Confidence</span></th><th><span lang="ja">結果</span><span lang="en">Result</span></th></tr><tr><td><span lang="ja">簡単</span><span lang="en">Easy</span></td><td><span lang="ja">大阪城があるのは、大阪市の何区？</span><span lang="en">Which ward of Osaka City is Osaka Castle in?</span></td><td><span lang="ja">中央区</span><span lang="en">Chuo Ward</span></td><td><span lang="ja">中央区</span><span lang="en">Chuo Ward</span></td><td><span lang="ja">95%</span><span lang="en">95%</span></td><td><span lang="ja">正解</span><span lang="en">Correct</span></td></tr></table>
+<p class="meta"><span lang="ja">（例）</span><span lang="en">(Example)</span></p>
+</section>
+
+<section id="partD">
+<p class="label"><span lang="ja">パートD</span><span lang="en">PART D</span></p>
+<h2><span lang="ja">知らないテーマで3問</span><span lang="en">Three questions on a topic you don't know</span></h2>
+<ol class="steps"><li><span lang="ja">新しいチャットで、同じ説明を貼る。テーマだけ、ほとんど知らないテーマに変える。</span><span lang="en">Start a new chat with the same set-up text, but change the topic to one you know almost nothing about.</span></li><li><span lang="ja">3問出題して、AIの答えと自信を書く。</span><span lang="en">Ask 3 questions and write down each answer and its confidence.</span></li><li><span lang="ja">それぞれチェックする：調べずに、正しいかどうかわかりましたか？（はい／いいえ）</span><span lang="en">For each one, tick: could you tell if it was right without looking it up? (yes / no)</span></li></ol>
+</section>
+
+<section id="partE">
+<p class="label"><span lang="ja">パートE</span><span lang="en">PART E</span></p>
+<h2><span lang="ja">一番「自信たっぷりのまちがい」</span><span lang="en">Your best confident mistake</span></h2>
+<ol class="steps"><li><span lang="ja">自信が一番高いのに、まちがっていた答えのスクリーンショットを、解答用紙に貼る。</span><span lang="en">Paste a screenshot of the most confident wrong answer onto the sheet.</span></li><li><span lang="ja">AIに「なぜ？」と聞いて、その説明もコピーして貼る。</span><span lang="en">Ask the AI "Why?" and paste its explanation too.</span></li><li><span lang="ja">まちがいがなければ、新しい問題を出しつづけて、時間になったら一番近かったものを貼る。</span><span lang="en">No mistakes? Keep asking new questions; when time is up, paste your closest try.</span></li></ol>
+<div class="hint"><p lang="ja">まちがいやすい問題：とても地元のこと、ここ数か月のこと、名前がよく似ている2つのもの、ことばの文字数を数える問題、まちがった前提の問題。</p><p lang="en">Questions that often work: very local things, things from the last few months, two things with nearly the same name, counting the letters in a word, questions built on something false.</p></div>
+<p lang="ja">授業で紹介してもよければ、解答用紙の「授業で紹介してもよい（名前なし）」にチェックしてください。</p><p lang="en">If you are happy for your mistake to be shown in class (without your name), tick the box on the sheet.</p>
+</section>
+
+<section id="submit">
+<p class="label"><span lang="ja">提出</span><span lang="en">SUBMIT</span></p>
+<h2><span lang="ja">解答用紙を提出する</span><span lang="en">Submit the answer sheet</span></h2>
+<ol class="steps"><li><span lang="ja">ファイル名を変える（第10回のTech授業・あなたのファイルとわかる名前）。</span><span lang="en">Rename the file so the teacher can tell it is your Week 10 Tech submission.</span></li><li><span lang="ja">Canvasの課題に W10ClassTask.docx をアップロードする。</span><span lang="en">Upload W10ClassTask.docx to the Canvas assignment.</span></li></ol>
+<h3><span lang="ja">点数</span><span lang="en">Points</span></h3>
+<table><tr><th><span lang="ja">パート</span><span lang="en">Part</span></th><th>A</th><th><span lang="ja">C 作る</span><span lang="en">C write</span></th><th><span lang="ja">C 出題</span><span lang="en">C play</span></th><th>D</th><th>E</th><th><span lang="ja">合計</span><span lang="en">Total</span></th></tr>
+<tr><td><span lang="ja">点</span><span lang="en">Points</span></td><td>1</td><td>3</td><td>3</td><td>1</td><td>2</td><td><b>10</b></td></tr></table>
+<div class="credit">
+<p><span lang="ja">記事の出典</span><span lang="en">Sources for the article</span></p>
+<p><span lang="ja">例1</span><span lang="en">Case 1</span>: Mata v. Avianca, Inc., Opinion and Order on Sanctions (S.D.N.Y., 22 June 2023) <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54">law.justia.com</a></p>
+<p><span lang="ja">例2</span><span lang="en">Case 2</span>: NASA, 2M1207 b – First image of an exoplanet <a href="https://science.nasa.gov/resource/2m1207-b-first-image-of-an-exoplanet">science.nasa.gov</a>; NPR (9 Feb 2023) <a href="https://www.npr.org/2023/02/09/1155650909/google-chatbot--error-bard-shares">npr.org</a></p>
+<p><span lang="ja">例3</span><span lang="en">Case 3</span>: Moffatt v. Air Canada, 2024 BCCRT 149; CBC News (Feb 2024) <a href="https://www.cbc.ca/amp/1.7116416">cbc.ca</a></p>
+<p><span lang="ja">例4</span><span lang="en">Case 4</span>: <span lang="ja">毎日新聞（2024年11月16日・28日）</span><span lang="en">Mainichi Shimbun (16 and 28 Nov 2024)</span>; J-CAST <span lang="ja">ニュース</span><span lang="en">News</span> <a href="https://www.j-cast.com/2024/11/11497594.html">j-cast.com</a></p>
+</div>
+</section>
+
+</main>
+<script>
+function setLang(l){document.body.classList.toggle('lang-en',l==='en');document.documentElement.lang=l==='en'?'en':'ja';
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('w10lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{const s=localStorage.getItem('w10lang');if(s)setLang(s)}catch(e){}
+document.querySelectorAll('textarea[id]').forEach(t=>{try{const v=localStorage.getItem('w10_'+t.id);if(v)t.value=v}catch(e){}
+ t.addEventListener('input',()=>{try{localStorage.setItem('w10_'+t.id,t.value)}catch(e){}})});
+document.querySelectorAll('input[type=checkbox][id]').forEach(c=>{try{c.checked=localStorage.getItem('w10_'+c.id)==='1'}catch(e){}
+ c.addEventListener('change',()=>{try{localStorage.setItem('w10_'+c.id,c.checked?'1':'0')}catch(e){};renderAll()})});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const val=k=>{const e=document.getElementById(k);return e?e.value.trim():''};
+const TS='border-collapse:collapse;font-size:10.5pt;font-family:Yu Gothic,Meiryo,sans-serif';
+const CS='border:1px solid #8A96A8;padding:4px 6px;vertical-align:top';
+function cellsOf(r){return r.keys.map(k=>Array.isArray(k)?k.filter(x=>{const c=document.getElementById(x[0]);return c&&c.checked}).map(x=>x[1]).join('、'):val(k))}
+function build(p,forCopy){let h='<table style="'+TS+';width:100%">'+(p.widths?'<colgroup>'+p.widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup>':''),t=p.cols.join('\t')+'\n';
+ h+='<tr>'+p.cols.map(c=>'<th style="'+CS+';background:#DCEDEF;color:#1F2A44">'+esc(c)+'</th>').join('')+'</tr>';
+ p.rows.forEach(r=>{const cells=cellsOf(r);
+  h+='<tr><th style="'+CS+';background:#EAF0F4;color:#1F2A44;text-align:left">'+esc(r.label)+'</th>'+cells.map(c=>c?'<td style="'+CS+'">'+esc(c)+'</td>':(forCopy?'<td style="'+CS+'"></td>':'<td style="'+CS+'" class="empty">—</td>')).join('')+'</tr>';
+  t+=r.label+'\t'+cells.map(c=>c.replace(/\n/g,' ')).join('\t')+'\n'});
+ return {h:h+'</table>',t}}
+function renderAll(){(window.W8SUM||[]).forEach(p=>{const d=document.getElementById('prev_'+p.id);if(d)d.innerHTML=build(p,false).h})}
+document.querySelectorAll('textarea[id]').forEach(t=>t.addEventListener('input',renderAll));
+renderAll();
+document.querySelectorAll('.copy[data-part]').forEach(b=>b.addEventListener('click',async()=>{
+ const p=(window.W8SUM||[]).find(x=>x.id===b.dataset.part);const o=b.innerHTML;const r=build(p,true);
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([r.h],{type:'text/html'}),'text/plain':new Blob([r.t],{type:'text/plain'})})])}
+ catch(e){const tmp=document.createElement('div');tmp.innerHTML=r.h;tmp.style.position='fixed';tmp.style.left='-9999px';document.body.appendChild(tmp);
+  const rg=document.createRange();rg.selectNodeContents(tmp);const s=getSelection();s.removeAllRanges();s.addRange(rg);document.execCommand('copy');s.removeAllRanges();tmp.remove()}
+ b.classList.add('done');b.innerHTML='✓ '+(document.body.classList.contains('lang-en')?'Copied':'コピーしました');setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1800)}));
+document.querySelectorAll('.copy[data-t]').forEach(b=>b.addEventListener('click',async()=>{
+ const el=document.getElementById(b.dataset.t);
+const t=('value' in el)?el.value:el.innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.t));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+ b.classList.add('done');const o=b.innerHTML;b.innerHTML='✓';setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1500)}));
+</script>
+</body>
+</html>
