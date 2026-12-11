@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第11回 クラスタスク / Week 11 Class Task</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F2F5F7;--surface:#FFFFFF;--ink:#1F2A44;--muted:#556078;--line:#D6DDE5;--teal:#176574;--teal-soft:#DCEDEF;
+--gold:#F2A541;--gold-soft:#FCEBD1;--red:#B3261E;--red-soft:#FBEBEB;--hero:#1F2A44;--hero-ink:#F4F6F8;--hero-muted:#BFCADB;
+--display:'M PLUS Rounded 1c','Noto Sans JP','Hiragino Maru Gothic ProN',sans-serif;--body:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
+--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,'MS Gothic',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding:0 16px 56px}
+.wrap{max-width:1000px;margin-inline:auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+body.lang-en [lang="ja"]{display:none!important}
+body:not(.lang-en) [lang="en"]{display:none!important}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:0 0 28px 28px;margin-inline:-16px;padding:36px 24px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:34px solid var(--gold);opacity:.18}
+.hero-in{max-width:1000px;margin-inline:auto;display:flex;flex-direction:column;gap:12px;position:relative}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:800}
+.hero .sub{color:var(--hero-muted);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin-inline:-16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar-in{max-width:1000px;margin-inline:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.langs{margin-left:auto;display:flex;border:1px solid var(--teal);border-radius:999px;overflow:hidden}
+.langs button{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border:0;background:var(--surface);color:var(--teal);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--teal);color:#fff}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:70px}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+h2{font-size:clamp(23px,4vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.time{display:inline-block;font-size:13px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.warn{background:var(--red-soft);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px}
+.hint{background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.important{background:var(--gold-soft);border:2px solid var(--gold);border-radius:16px;padding:14px 18px}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--hero);color:#fff;font-weight:700}
+code.t{font-family:var(--mono);font-size:.92em;background:var(--teal-soft);color:var(--teal);border-radius:6px;padding:1px 6px;white-space:nowrap}
+/* Part 0 form */
+.fill{display:flex;flex-direction:column;gap:14px}
+.fl{background:var(--bg);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fl .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--display);font-weight:800;font-size:14px;margin-right:6px}
+.fl .s{font-size:17px;line-height:2.2}
+.fl select,.fl input[type=text],.fl input[type=url],.fl textarea{font:inherit;font-size:16px;padding:4px 10px;border:2px solid var(--teal);border-radius:8px;background:#fff;color:var(--ink);margin:0 4px}
+.fl input[type=text],.fl input[type=url]{min-width:240px}
+.fl textarea{width:100%;min-height:60px;margin:0;resize:vertical}
+.fl .term{font-size:14px;color:var(--muted)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.items input{width:100%;margin:0!important;min-width:0!important}
+.swatch{display:inline-flex;align-items:center;justify-content:center;min-width:180px;height:40px;border-radius:8px;border:1px solid var(--line);font-weight:700;padding:0 14px;margin-left:4px;vertical-align:middle}
+.miss{color:var(--red);font-weight:700;font-size:14px}
+/* buttons and copy boxes */
+.btn{font:inherit;font-size:15px;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.promptbox{white-space:pre-wrap;font-family:var(--body);font-size:15px;background:var(--surface);border:2px dashed var(--teal);border-radius:12px;padding:14px 16px;max-height:360px;overflow:auto}
+/* editor + preview */
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:820px){.ed{grid-template-columns:1fr}}
+.pane{display:flex;flex-direction:column;gap:6px}
+.pane .ph{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--teal)}
+.pane textarea{font-family:var(--mono);font-size:14px;line-height:1.6;width:100%;min-height:440px;padding:12px;border:2px solid var(--line);border-radius:12px;background:#FBFCFD;color:var(--ink);resize:vertical;tab-size:2}
+.pane textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--teal)}
+.pane iframe{width:100%;min-height:440px;border:2px solid var(--hero);border-radius:12px;background:#fff}
+.nopaste{display:none;background:var(--red);color:#fff;font-weight:700;border-radius:10px;padding:10px 14px}
+.nopaste.show{display:block}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.chk .m{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);font-weight:800;font-size:14px;color:#fff}
+.chk.ok{border-color:var(--teal);background:var(--teal-soft)}
+.chk.ok .m{background:var(--teal);border-color:var(--teal)}
+.count{font-family:var(--display);font-weight:800;color:var(--teal)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<p class="eyebrow"><span lang="ja">第11回 クラスタスク</span><span lang="en">Week 11 · Class Task</span></p>
+<h1><span lang="ja">AIが作った。あなたは作れる？</span><span lang="en">AI made it. Can you make it?</span></h1>
+<p class="sub"><span lang="ja">同じウェブページを、AIに「作ってもらう」と、AIに「教えてもらう」。何がちがう？</span><span lang="en">The same webpage: once AI makes it for you, once AI teaches you. What's the difference?</span></p>
+<div class="tags"><span class="tag"><span lang="ja">パート0〜2 70分</span><span lang="en">Parts 0–2 70 min</span></span><span class="tag"><span lang="ja">パート1 → Canvas「第11回 活動」（質問＋提出）</span><span lang="en">Part 1 → Canvas "Week 11 Activity" (questions + upload)</span></span><span class="tag"><span lang="ja">パート2 → Canvas「第11回 クラスタスク」13:15まで</span><span lang="en">Part 2 → Canvas "Week 11 Class Task" by 1:15 pm</span></span></div>
+</div></header>
+<nav class="bar"><div class="bar-in"><a href="#plan"><span lang="ja">流れ</span><span lang="en">Plan</span></a><a href="#part0">0</a><a href="#part1">1</a><a href="#part2">2</a><a href="#submit"><span lang="ja">提出</span><span lang="en">Submit</span></a>
+<div class="langs" role="group" aria-label="Language"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="en" aria-pressed="false">English</button></div>
+</div></nav>
+<main class="wrap" style="margin-top:28px">
+
+<section id="plan" class="card" style="border:2px solid var(--hero)">
+<h2><span lang="ja">今日の流れ</span><span lang="en">Today's plan</span></h2>
+<table>
+<tr><th><span lang="ja">パート</span><span lang="en">Part</span></th><th><span lang="ja">すること</span><span lang="en">What you do</span></th><th><span lang="ja">時間</span><span lang="en">Time</span></th></tr>
+<tr><td><a href="#part0">0</a></td><td><span lang="ja">自分のページをデザインする（空欄をうめる）。</span><span lang="en">Design your page (fill in the blanks).</span></td><td><span lang="ja">10分</span><span lang="en">10 min</span></td></tr>
+<tr><td><a href="#part1">1</a></td><td><span lang="ja">AIにページを<b>作ってもらう</b>。→ Canvas「第11回 活動」で、自分のページについての質問に答えて、ファイルを提出。</span><span lang="en">AI <b>makes</b> the page for you. → On Canvas, answer the "Week 11 Activity" questions about your page and upload the file.</span></td><td><span lang="ja">15分</span><span lang="en">15 min</span></td></tr>
+<tr><td><a href="#part2">2</a></td><td><span lang="ja"><b>新しいデザイン</b>を決めて（3分）、AIに<b>教えてもらって</b>、<b>このページの上で</b>自分で作る。→ Canvas「第11回 クラスタスク」に提出（<b>13:15まで</b>）。</span><span lang="en">Choose a <b>new design</b> (3 min), then AI <b>teaches</b> you and you make the page yourself <b>on this page</b>. → Submit to "Week 11 Class Task" on Canvas (<b>by 1:15 pm</b>).</span></td><td><span lang="ja">45分</span><span lang="en">45 min</span></td></tr>
+<tr><td>Canvas</td><td><span lang="ja">第11回 クイズ（HTML）13:00〜13:15</span><span lang="en">Week 11 Quiz (HTML) 1:00–1:15 pm</span></td><td><span lang="ja">10分</span><span lang="en">10 min</span></td></tr>
+</table>
+<p class="hint"><span lang="ja">このページに書いたことは、このブラウザに自動で保存されます。ページを閉じても消えません（同じパソコン・同じブラウザの場合）。</span><span lang="en">What you write on this page is saved in this browser automatically, so it stays if you close the page (same computer, same browser).</span></p>
+</section>
+
+<!-- PART 0 -->
+<section id="part0">
+<p class="label"><span lang="ja">パート0</span><span lang="en">PART 0</span><span class="time"><span lang="ja">10分</span><span lang="en">10 min</span></span></p>
+<h2><span lang="ja">パート1のページをデザインしよう</span><span lang="en">Design your Part 1 page</span></h2>
+<p><span lang="ja">空欄をうめてください。（ ）の中の英語は、HTMLやCSSでの名前です。あとで使うので、よく見ておきましょう。</span><span lang="en">Fill in the blanks. The words in ( ) are the names used in HTML and CSS. You will use them later, so look at them carefully.</span></p>
+<div class="card fill">
+<div class="fl"><div class="s"><span class="no">1</span><span lang="ja">私のページのテーマは</span><span lang="en">The theme of my page is</span>
+<select id="theme"><option value="">—</option>
+<option value="place" data-ja="おすすめの場所" data-en="a place I recommend">おすすめの場所 / A place I recommend</option>
+<option value="food" data-ja="好きな食べ物" data-en="my favorite food">好きな食べ物 / My favorite food</option>
+<option value="hobby" data-ja="私の趣味" data-en="my hobby">私の趣味 / My hobby</option>
+<option value="country" data-ja="行ってみたい国" data-en="a country I want to visit">行ってみたい国 / A country I want to visit</option>
+</select><span lang="ja">です。</span><span lang="en">.</span></div></div>
+
+<div class="fl"><div class="s"><span class="no">2</span><span lang="ja">背景の色</span><span lang="en">The background color</span> <span class="term">(background-color)</span> <span lang="ja">は</span><span lang="en">is</span>
+<select id="bg"><option value="">—</option>
+<option value="#EAF4FB" data-ja="うすい水色" data-en="light blue">うすい水色 / light blue</option>
+<option value="#FFF8E7" data-ja="クリーム色" data-en="cream">クリーム色 / cream</option>
+<option value="#FDECEF" data-ja="うすいピンク" data-en="light pink">うすいピンク / light pink</option>
+<option value="#EAF7EE" data-ja="うすい緑" data-en="light green">うすい緑 / light green</option>
+<option value="#FFFFFF" data-ja="白" data-en="white">白 / white</option>
+<option value="#1F2A44" data-ja="こい紺色" data-en="dark navy">こい紺色 / dark navy</option>
+</select><span lang="ja">、文字の色</span><span lang="en">and the text color</span> <span class="term">(color)</span> <span lang="ja">は</span><span lang="en">is</span>
+<select id="fg"><option value="">—</option>
+<option value="#222222" data-ja="黒" data-en="black">黒 / black</option>
+<option value="#1F2A44" data-ja="紺色" data-en="navy">紺色 / navy</option>
+<option value="#5A3E2B" data-ja="こげ茶色" data-en="dark brown">こげ茶色 / dark brown</option>
+<option value="#1E5631" data-ja="こい緑" data-en="dark green">こい緑 / dark green</option>
+<option value="#FFFFFF" data-ja="白" data-en="white">白 / white</option>
+</select><span lang="ja">にします。</span><span lang="en">.</span>
+<span class="swatch" id="swatch">サンプル / Sample</span></div>
+<p class="miss" id="contrast" hidden><span lang="ja">背景と文字の色が近すぎて、読みにくいです。どちらかを変えてください。</span><span lang="en">The background and text colors are too close to read. Change one of them.</span></p></div>
+
+<div class="fl"><div class="s"><span class="no">3</span><span lang="ja">文字の種類</span><span lang="en">The font</span> <span class="term">(font-family)</span> <span lang="ja">は</span><span lang="en">is</span>
+<select id="font"><option value="">—</option>
+<option value="sans-serif" data-ja="ゴシック体" data-en="Gothic (sans-serif)">ゴシック体 / Gothic (sans-serif)</option>
+<option value="serif" data-ja="明朝体" data-en="Mincho (serif)">明朝体 / Mincho (serif)</option>
+<option value="cursive" data-ja="手書き風" data-en="handwriting style (cursive)">手書き風 / handwriting style (cursive)</option>
+</select><span lang="ja">にします。</span><span lang="en">.</span></div></div>
+
+<div class="fl"><div class="s"><span class="no">4</span><span lang="ja">いちばん上に、大きな見出し</span><span lang="en">At the top, a big heading</span> <span class="term">(h1)</span> <span lang="ja">で</span><span lang="en">says</span>
+「<input type="text" id="h1" maxlength="30" placeholder="例：大阪のおすすめ・箕面の滝">」<span lang="ja">と書きます。</span><span lang="en">.</span></div></div>
+
+<div class="fl"><div class="s"><span class="no">5</span><span lang="ja">その下に、段落</span><span lang="en">Under it, a paragraph</span> <span class="term">(p)</span> <span lang="ja">で、テーマの説明を1〜2文書きます：</span><span lang="en">with 1–2 sentences about the theme:</span></div>
+<textarea id="para" maxlength="160" placeholder="例：箕面の滝は、大阪府箕面市にある高さ33mの滝です。秋の紅葉がとてもきれいです。"></textarea></div>
+
+<div class="fl"><div class="s"><span class="no">6</span>
+<select id="list"><option value="">—</option>
+<option value="ul" data-ja="箇条書き（ul）" data-en="a bulleted list (ul)">箇条書き / bulleted list (ul)</option>
+<option value="ol" data-ja="番号付きリスト（ol）" data-en="a numbered list (ol)">番号付きリスト / numbered list (ol)</option>
+</select><span lang="ja">で、おすすめを3つ書きます。1つ1つの項目は</span><span lang="en">with 3 recommendations. Each item is an</span> <span class="term">(li)</span><span lang="ja">です：</span><span lang="en">:</span></div>
+<div class="items"><input type="text" id="li1" maxlength="40" placeholder="1"><input type="text" id="li2" maxlength="40" placeholder="2"><input type="text" id="li3" maxlength="40" placeholder="3"></div></div>
+
+<div class="fl"><div class="s"><span class="no">7</span><span lang="ja">最後に、リンク</span><span lang="en">Last, one link</span> <span class="term">(a)</span> <span lang="ja">を1つ入れて、</span><span lang="en">to the site</span>
+「<input type="text" id="site" maxlength="40" placeholder="例：箕面市 観光ガイド">」<span lang="ja">に飛べるようにします。URL</span><span lang="en">. Its URL</span> <span class="term">(href)</span>：
+<input type="url" id="url" placeholder="https://..."></div></div>
+</div>
+
+<div class="btnrow"><button class="btn" id="make"><span lang="ja">AIへの指示を作る</span><span lang="en">Make my AI prompt</span></button>
+<span class="miss" id="missing" hidden></span></div>
+<p class="hint"><span lang="ja">このボタンで、パート1の「AIへの指示」ができます。パート2では、別のデザインを決めます。</span><span lang="en">This button makes your Part 1 AI prompt. In Part 2 you will choose a different design.</span></p>
+</section>
+
+<!-- PART 1 -->
+<section id="part1">
+<p class="label"><span lang="ja">パート1</span><span lang="en">PART 1</span><span class="time"><span lang="ja">15分</span><span lang="en">15 min</span></span></p>
+<h2><span lang="ja">AIに作ってもらう</span><span lang="en">AI makes it for you</span></h2>
+<ol class="steps">
+<li><span lang="ja">下の指示をコピーして、ChatGPTかGeminiに貼り付けます。</span><span lang="en">Copy the prompt below and paste it into ChatGPT or Gemini.</span></li>
+<li><span lang="ja">AIが書いたコードを、<b><code class="t">&lt;!DOCTYPE html&gt;</code> から <code class="t">&lt;/html&gt;</code> まで</b>全部コピーします（コードの右上の「コピー」ボタンが便利です）。</span><span lang="en">Copy ALL of the AI's code, <b>from <code class="t">&lt;!DOCTYPE html&gt;</code> to <code class="t">&lt;/html&gt;</code></b> (the copy button at the top right of the code block is easiest).</span></li>
+<li><span lang="ja">左の「AIのコード」の欄に貼り付けます。右にページが表示されます。<b>この欄で使えるのは、パート0で決めたページのコードだけです</b>（パート0の色と見出しを使っていないコードは表示されません）。</span><span lang="en">Paste it into the "AI's code" box on the left. Your page appears on the right. <b>This box only accepts code for the page you designed in Part 0</b> (code without your Part 0 colors and heading is not shown).</span></li>
+<li><span lang="ja">「ダウンロード」を押して、ファイルを保存します（ファイル名：<b>W11_Part1_AI.html</b>）。</span><span lang="en">Press "Download" to save the file (file name: <b>W11_Part1_AI.html</b>).</span></li>
+<li><span lang="ja">Canvasの<b>「第11回 活動」</b>を開きます。このページのコードとプレビューを見ながら、自分のページについての質問に答えます。<b>最後の問題で W11_Part1_AI.html をアップロード</b>します。</span><span lang="en">Open <b>"Week 11 Activity"</b> on Canvas. Look at the code and preview on this page and answer the questions about your page. <b>In the last question, upload W11_Part1_AI.html.</b></span></li>
+</ol>
+<div class="promptbox" id="p1prompt"><span lang="ja">まず、パート0の「AIへの指示を作る」を押してください。</span><span lang="en">First press "Make my AI prompt" in Part 0.</span></div>
+<div class="btnrow"><button class="btn ghost" data-copy="p1prompt"><span lang="ja">指示をコピー</span><span lang="en">Copy prompt</span></button></div>
+<div class="ed">
+<div class="pane"><p class="ph"><span lang="ja">AIのコード（貼り付けOK）</span><span lang="en">AI'S CODE (pasting OK)</span></p><textarea id="code1" spellcheck="false" placeholder="<!DOCTYPE html> ..."></textarea></div>
+<div class="pane"><p class="ph"><span lang="ja">プレビュー</span><span lang="en">PREVIEW</span></p><iframe id="view1" title="Part 1 preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+</div>
+<p class="nopaste" id="p1err"></p>
+<div class="btnrow"><button class="btn" data-dl="code1" data-name="W11_Part1_AI.html"><span lang="ja">ダウンロード（W11_Part1_AI.html）</span><span lang="en">Download (W11_Part1_AI.html)</span></button></div>
+</section>
+
+<!-- PART 2 -->
+<section id="part2">
+<p class="label"><span lang="ja">パート2</span><span lang="en">PART 2</span><span class="time"><span lang="ja">45分・13:15まで</span><span lang="en">45 min · by 1:15 pm</span></span></p>
+<h2><span lang="ja">AIに教えてもらって、自分で作る</span><span lang="en">AI teaches you, and you make it</span></h2>
+<div class="important"><p lang="ja"><b>パート2では、コードを自分で打ちます。</b>打つことで覚えます。まちがえても大丈夫。右のプレビューを見ながら直しましょう。</p><p lang="en"><b>In Part 2, you type the code yourself.</b> Typing is how you remember it. Mistakes are OK: fix them while you watch the preview on the right.</p></div>
+<div class="warn"><p lang="ja"><b>コードは、このページの「自分のコード」の欄に打ちます。</b>パソコンに新しいファイルを作ったり、メモ帳やテキストエディタを開いたりしないでください。AIが「ファイルを作ってください」と言っても、このページの欄に打てばOKです。終わったら「ダウンロード」を押すと、HTMLファイルができます。</p><p lang="en"><b>Type your code in the "My code" box on this page.</b> Do not make a new file on your computer or open Notepad or another text editor. If the AI tells you to "create a file", just type in the box on this page instead. When you finish, press "Download" and your HTML file is made for you.</p></div>
+<p class="hint"><span lang="ja">貼り付けはできません。ただし、<b>URL（https:// で始まるアドレス）だけ</b>は貼り付けできます。</span><span lang="en">Pasting is turned off, except for <b>a URL on its own</b> (an address starting with https://).</span></p>
+<div class="card" id="p2design" style="border:2px solid var(--teal)">
+<h3><span lang="ja">ステップA：パート2の新しいデザインを決める（3分）</span><span lang="en">Step A: Choose a new design for Part 2 (3 min)</span></h3>
+<p><span lang="ja">パート2のページは、パート1と<b>ちがうデザイン</b>で作ります。<b>背景の色・文字の色・文字の種類・見出し</b>は、パート1と同じにできません。リストの種類もパート1と反対になります。ページの形も少しちがいます（小見出しのあるセクションが2つ）。</span><span lang="en">Your Part 2 page uses a <b>different design</b> from Part 1. The <b>background color, text color, font and heading</b> cannot be the same as Part 1, and the list type is the opposite of Part 1. The layout is a little different too (two sections, each with a subheading).</span></p>
+<div class="fill">
+<div class="fl"><div class="s"><span class="no">1</span><span lang="ja">テーマ：</span><span lang="en">Theme:</span>
+<select id="p2theme"><option value="">—</option>
+<option value="place" data-ja="おすすめの場所" data-en="a place I recommend">おすすめの場所 / A place I recommend</option>
+<option value="food" data-ja="好きな食べ物" data-en="my favorite food">好きな食べ物 / My favorite food</option>
+<option value="hobby" data-ja="私の趣味" data-en="my hobby">私の趣味 / My hobby</option>
+<option value="country" data-ja="行ってみたい国" data-en="a country I want to visit">行ってみたい国 / A country I want to visit</option>
+</select></div></div>
+<div class="fl"><div class="s"><span class="no">2</span><span lang="ja">背景の色</span><span lang="en">Background color</span> <span class="term">(background-color)</span>
+<select id="p2bg"><option value="">—</option>
+<option value="#EAF4FC" data-ja="うすい水色" data-en="light blue">うすい水色 / light blue</option>
+<option value="#FFF8E6" data-ja="クリーム色" data-en="cream">クリーム色 / cream</option>
+<option value="#FDECEE" data-ja="うすいピンク" data-en="light pink">うすいピンク / light pink</option>
+<option value="#EAF7EF" data-ja="うすい緑" data-en="light green">うすい緑 / light green</option>
+<option value="#FFFFFE" data-ja="白" data-en="white">白 / white</option>
+<option value="#1F2A45" data-ja="こい紺色" data-en="dark navy">こい紺色 / dark navy</option>
+</select> <span lang="ja">文字の色</span><span lang="en">Text color</span> <span class="term">(color)</span>
+<select id="p2fg"><option value="">—</option>
+<option value="#222223" data-ja="黒" data-en="black">黒 / black</option>
+<option value="#1F2A45" data-ja="紺色" data-en="navy">紺色 / navy</option>
+<option value="#5A3E2C" data-ja="こげ茶色" data-en="dark brown">こげ茶色 / dark brown</option>
+<option value="#1E5632" data-ja="こい緑" data-en="dark green">こい緑 / dark green</option>
+<option value="#FFFFFE" data-ja="白" data-en="white">白 / white</option>
+</select> <span class="swatch" id="p2swatch">サンプル / Sample</span></div>
+<p class="miss" id="p2contrast" hidden><span lang="ja">背景と文字の色が近すぎて、読みにくいです。どちらかを変えてください。</span><span lang="en">The background and text colors are too close to read. Change one of them.</span></p></div>
+<div class="fl"><div class="s"><span class="no">3</span><span lang="ja">文字の種類</span><span lang="en">Font</span> <span class="term">(font-family)</span>
+<select id="p2font"><option value="">—</option>
+<option value="sans-serif" data-ja="ゴシック体" data-en="Gothic (sans-serif)">ゴシック体 / Gothic (sans-serif)</option>
+<option value="serif" data-ja="明朝体" data-en="Mincho (serif)">明朝体 / Mincho (serif)</option>
+<option value="cursive" data-ja="手書き風" data-en="handwriting style (cursive)">手書き風 / handwriting style (cursive)</option>
+</select></div></div>
+<div class="fl"><div class="s"><span class="no">4</span><span lang="ja">大きな見出し</span><span lang="en">Big heading</span> <span class="term">(h1)</span>「<input type="text" id="p2h1" maxlength="30">」</div></div>
+<div class="fl"><div class="s"><span class="no">5</span><span lang="ja">セクション1の小見出し</span><span lang="en">Section 1 subheading</span> <span class="term">(h2)</span>「<input type="text" id="p2s1h" maxlength="30" placeholder="例：どんなところ？">」</div>
+<div class="s"><span lang="ja">セクション1の段落</span><span lang="en">Section 1 paragraph</span> <span class="term">(p)</span>：</div><textarea id="p2s1p" maxlength="140"></textarea></div>
+<div class="fl"><div class="s"><span class="no">6</span><span lang="ja">セクション2の小見出し</span><span lang="en">Section 2 subheading</span> <span class="term">(h2)</span>「<input type="text" id="p2s2h" maxlength="30" placeholder="例：おすすめ3つ">」</div>
+<div class="s"><span lang="ja">セクション2の段落</span><span lang="en">Section 2 paragraph</span> <span class="term">(p)</span>：</div><textarea id="p2s2p" maxlength="140"></textarea>
+<div class="s"><span lang="ja">その下に</span><span lang="en">Under it,</span> <b id="p2listname">—</b> <span lang="ja">で3つ</span><span lang="en">with 3 items</span> <span class="term">(li)</span>：</div>
+<div class="items"><input type="text" id="p2li1" maxlength="40" placeholder="1"><input type="text" id="p2li2" maxlength="40" placeholder="2"><input type="text" id="p2li3" maxlength="40" placeholder="3"></div></div>
+<div class="fl"><div class="s"><span class="no">7</span><span lang="ja">最後にリンク</span><span lang="en">Last, a link</span> <span class="term">(a)</span>「<input type="text" id="p2site" maxlength="40">」 URL <span class="term">(href)</span>：<input type="url" id="p2url" placeholder="https://..."></div></div>
+</div>
+<div class="important" style="border-color:var(--teal);background:var(--teal-soft)"><p lang="ja"><b>採点について：</b>先生が採点するときは、<b>このページで決めた要素</b>（色・文字の種類・見出し・小見出し・段落・リスト・リンク）があるかを確かめます。ほかの情報を追加してもかまいませんが、<b>「パート2の指示を作る」でできた指示にある要素は変えないでください。</b>採点で確かめるのは、その要素です。</p><p lang="en"><b>About grading:</b> When I grade, I will be looking for <b>the elements you chose on this page</b> (colors, font, heading, subheadings, paragraphs, list and link). You may add extra information if you want, but <b>do not change any of the elements in the prompt made by "Make my Part 2 prompt"</b>. Those are the elements I will check when grading this task.</p></div>
+<div class="btnrow"><button class="btn" id="make2"><span lang="ja">パート2の指示を作る</span><span lang="en">Make my Part 2 prompt</span></button></div>
+<p class="miss" id="missing2" hidden></p>
+</div>
+<h3><span lang="ja">ステップB：AIに教えてもらって、自分で作る</span><span lang="en">Step B: AI teaches you, and you make it</span></h3>
+<ol class="steps">
+<li><span lang="ja"><b>新しいチャット</b>を開いて、下の指示をコピーして貼り付けます。</span><span lang="en">Open a <b>new chat</b>, then copy and paste the prompt below.</span></li>
+<li><span lang="ja"><b>最初に打つのは <code class="t">&lt;!DOCTYPE html&gt;</code> です。</b>左の欄のいちばん上に打ってから、AIの説明に進みましょう。</span><span lang="en"><b>The first thing you type is <code class="t">&lt;!DOCTYPE html&gt;</code>.</b> Type it at the very top of the left box, then follow the AI.</span></li>
+<li><span lang="ja">AIが1ステップずつ教えてくれます。左の欄に自分で打って、右のプレビューで確かめます。</span><span lang="en">The AI teaches you one step at a time. Type into the left box yourself and check the preview on the right.</span></li>
+<li><span lang="ja">できたら、AIに「できた」と書きます。わからないときは、AIに質問しましょう。</span><span lang="en">When you finish a step, write "done" (できた) to the AI. If you don't understand, ask the AI.</span></li>
+<li><span lang="ja">下のチェックリストが全部 ✓ になったら、「ダウンロード」を押します（ファイル名：<b>W11_Part2_Me.html</b>）。Canvasの<b>「第11回 クラスタスク」</b>に提出します（<b>13:15まで</b>）。</span><span lang="en">When every item on the checklist shows ✓, press "Download" (file name: <b>W11_Part2_Me.html</b>). Submit it to <b>"Week 11 Class Task"</b> on Canvas (<b>by 1:15 pm</b>).</span></li>
+</ol>
+<div class="promptbox" id="p2prompt"><span lang="ja">まず、上のステップAで「パート2の指示を作る」を押してください。</span><span lang="en">First press "Make my Part 2 prompt" in Step A above.</span></div>
+<div class="btnrow"><button class="btn ghost" data-copy="p2prompt"><span lang="ja">指示をコピー</span><span lang="en">Copy prompt</span></button></div>
+<div class="nopaste" id="nopaste"><span lang="ja">パート2では、コードを自分で打ちます。（貼り付けはできません）</span><span lang="en">In Part 2, you type the code yourself. (Pasting is turned off.)</span></div>
+<div class="ed">
+<div class="pane"><p class="ph"><span lang="ja">自分のコード（自分で打つ）</span><span lang="en">MY CODE (type it yourself)</span></p><textarea id="code2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="<!DOCTYPE html>"></textarea></div>
+<div class="pane"><p class="ph"><span lang="ja">プレビュー</span><span lang="en">PREVIEW</span></p><iframe id="view2" title="Part 2 preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+</div>
+<p class="hint" style="font-size:14px"><span lang="ja">写真について：プレビューでは、コードが正しくても、写真が表示されず「画像がこわれたマーク」や画像の説明文（alt）だけが出ることがあります。写真が出るか確かめるには、<b>ページをダウンロードして、そのファイルをダブルクリックして開いてください</b>。</span><span lang="en">About photos: Even if your code is correct, the preview on this page may show a "broken image" icon or only the image's alt text instead of the photo. To check for sure, <b>download your page and double-click the file to open it</b>.</span></p>
+<h3><span lang="ja">チェックリスト</span><span lang="en">Checklist</span> <span class="count" id="ccount">0 / 7</span></h3>
+<div class="checks" id="checks"></div>
+<div class="card" style="border:2px solid var(--teal)">
+<h3><span lang="ja">点数（10点）</span><span lang="en">Points (10)</span></h3>
+<ul style="margin:0;padding-left:1.3em">
+<li><span lang="ja">チェックリストの<b>7つ全部</b>ができている → <b>8点</b>（色・文字の種類・リストは、<b>パート2で決めたもの</b>になっているか確かめます。指示にある要素は変えないでください）</span><span lang="en">All <b>7</b> checklist items done → <b>8 points</b> (the colors, font and list must be the ones <b>you chose for Part 2</b>; do not change the elements in your prompt)</span></li>
+<li><span lang="ja"><b>10点</b>にするには、さらに<b>テーマに関係のある写真</b>をページに入れてください → <b>+2点</b></span><span lang="en">For the full <b>10 points</b>, also add <b>a photo related to your topic</b> to your page → <b>+2 points</b></span></li>
+</ul>
+<table style="max-width:520px;font-size:14px">
+<tr><th><span lang="ja">できていない項目</span><span lang="en">Items missing</span></th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th><span lang="ja">点数</span><span lang="en">Points</span></th><td><b>8</b></td><td>7</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+</table>
+<p style="font-size:14px"><span lang="ja">1つ足りないと－1点、2つ足りないと－3点、そのあとは1つにつき－1点です。写真の＋2点は、これとは別です。</span><span lang="en">One item missing: −1 point. Two missing: −3 points. After that, −1 point for each missing item. The +2 for the photo is separate.</span></p>
+<div class="chk" id="photochk"><span class="m"></span><span><span lang="ja">写真（インターネット上の画像のURL）</span><span lang="en">Photo (URL of an image online)</span><br><code class="t">+2</code></span></div>
+<p class="hint"><span lang="ja">プレビューでは、コードが正しくても、写真が表示されず「画像がこわれたマーク」や画像の説明文（alt）だけが出ることがあります。写真が出るか確かめるには、<b>ページをダウンロードして、そのファイルをダブルクリックして開いてください</b>。</span><span lang="en">Even if your code is correct, the preview on this page may show a "broken image" icon or only the image's alt text instead of the photo. To check for sure, <b>download your page and double-click the file to open it</b>.</span></p>
+<p class="warn"><span lang="ja"><b>写真は、インターネット上にある画像のURL（https:// で始まるアドレス）で入れてください。</b>パソコンやスマホに保存した写真、ダウンロードした写真は使えません。ファイルの写真は、先生がページを開いたときに表示されないので、点数になりません。写真のファイルをCanvasに提出する必要もありません。</span><span lang="en"><b>Add the photo using the URL of an image that is already on the internet (an address starting with https://).</b> Do not use a photo saved on your computer or phone, or one you downloaded. A photo file will not show when the teacher opens your page, so it does not count. Do not upload photo files to Canvas.</span></p>
+</div>
+<div class="btnrow"><button class="btn" data-dl="code2" data-name="W11_Part2_Me.html"><span lang="ja">ダウンロード（W11_Part2_Me.html）</span><span lang="en">Download (W11_Part2_Me.html)</span></button></div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit" class="card">
+<p class="label"><span lang="ja">提出</span><span lang="en">SUBMIT</span><span class="time"><span lang="ja">3分</span><span lang="en">3 min</span></span></p>
+<h2><span lang="ja">2つのファイルを提出する</span><span lang="en">Submit your two files</span></h2>
+<table>
+<tr><th><span lang="ja">ファイル</span><span lang="en">File</span></th><th><span lang="ja">Canvasの提出先</span><span lang="en">Where on Canvas</span></th></tr>
+<tr><td><b>W11_Part1_AI.html</b><br><span lang="ja">（AIが作ったページ）</span><span lang="en">(the page AI made)</span></td><td><span lang="ja">第11回 活動（最後の問題でアップロード）</span><span lang="en">Week 11 Activity (upload in the last question)</span></td></tr>
+<tr><td><b>W11_Part2_Me.html</b><br><span lang="ja">（自分で作ったページ）</span><span lang="en">(the page you made)</span></td><td><span lang="ja">第11回 クラスタスク（10点）<b>13:15まで</b></span><span lang="en">Week 11 Class Task (10 points) <b>by 1:15 pm</b></span></td></tr>
+</table>
+<p class="warn"><span lang="ja">ファイルは「ダウンロード」ボタンで保存したものを使ってください。スクリーンショットや別の形式のファイルは0点です。パート1のファイルをパート2として提出しても、点数にはなりません。</span><span lang="en">Use the files saved with the "Download" buttons. Screenshots or files in other formats score 0. Submitting your Part 1 file as Part 2 does not earn points.</span></p>
+</section>
+</main>
+
+<script>
+/* language */
+function setLang(l){document.body.classList.toggle('lang-en',l==='en');document.documentElement.lang=l==='en'?'en':'ja';
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('w11lang',l)}catch(e){};if(typeof buildP1==='function'){buildP1(false);buildP2(false);p2ListName();renderChecks()}}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const LANG=()=>document.body.classList.contains('lang-en')?'en':'ja';
+const $=id=>document.getElementById(id);
+
+/* save / restore all fields */
+const P1F=['theme','bg','fg','font','h1','para','list','li1','li2','li3','site','url'];
+const P2F=['p2theme','p2bg','p2fg','p2font','p2h1','p2s1h','p2s1p','p2s2h','p2s2p','p2li1','p2li2','p2li3','p2site','p2url'];
+const FIELDS=[...P1F,...P2F,'code1','code2'];
+FIELDS.forEach(id=>{const el=$(id);try{const v=localStorage.getItem('w11_'+id);if(v!==null)el.value=v}catch(e){}
+ el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{try{localStorage.setItem('w11_'+id,el.value)}catch(e){};onChange(id)})});
+
+/* colour sample + contrast check */
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function lowContrast(b,f){const L1=lum(b),L2=lum(f);return (Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05)<4.5}
+function swatchFor(bg,fg,font,sw,warn){const b=$(bg).value||'#FFFFFF',f=$(fg).value||'#222222',s=$(sw);s.style.background=b;s.style.color=f;s.style.fontFamily=$(font).value||'inherit';
+ $(warn).hidden=!($(bg).value&&$(fg).value&&lowContrast(b,f))}
+function swatch(){swatchFor('bg','fg','font','swatch','contrast');swatchFor('p2bg','p2fg','p2font','p2swatch','p2contrast')}
+
+/* option label in current language */
+const opt=(id,l)=>{const o=$(id).selectedOptions[0];return o&&o.value?o.dataset[l]:''};
+const v=id=>$(id).value.trim();
+const listJa=t=>t==='ol'?'番号付きリスト（ol）':'箇条書き（ul）', listEn=t=>t==='ol'?'a numbered list (ol)':'a bulleted list (ul)';
+const p2List=()=>v('list')==='ol'?'ul':(v('list')==='ul'?'ol':'');
+function p2ListName(){const t=p2List();$('p2listname').textContent=t?(LANG()==='ja'?listJa(t):listEn(t)):(LANG()==='ja'?'（先にパート0でリストをえらぶ）':'(choose a list in Part 0 first)')}
+
+function spec1(l){
+ if(l==='ja') return `【条件】
+・テーマ：${opt('theme','ja')}
+・背景の色（background-color）：${opt('bg','ja')}（${v('bg')}）
+・文字の色（color）：${opt('fg','ja')}（${v('fg')}）
+・文字の種類（font-family）：${opt('font','ja')}（${v('font')}）
+・いちばん上の大きな見出し（h1）：「${v('h1')}」
+・見出しの下の段落（p）：「${v('para')}」
+・${listJa(v('list'))}で、次の3つ（li）：「${v('li1')}」「${v('li2')}」「${v('li3')}」
+・リンク（a）を1つ：「${v('site')}」→ ${v('url')}`;
+ return `[Conditions]
+- Theme: ${opt('theme','en')}
+- Background color (background-color): ${opt('bg','en')} (${v('bg')})
+- Text color (color): ${opt('fg','en')} (${v('fg')})
+- Font (font-family): ${opt('font','en')} (${v('font')})
+- Big heading at the top (h1): "${v('h1')}"
+- Paragraph under the heading (p): "${v('para')}"
+- ${listEn(v('list'))} with these 3 items (li): "${v('li1')}", "${v('li2')}", "${v('li3')}"
+- One link (a): "${v('site')}" → ${v('url')}`}
+
+function spec2(l){const t=p2List();
+ if(l==='ja') return `【条件】
+・テーマ：${opt('p2theme','ja')}
+・背景の色（background-color）：${opt('p2bg','ja')}（${v('p2bg')}）
+・文字の色（color）：${opt('p2fg','ja')}（${v('p2fg')}）
+・文字の種類（font-family）：${opt('p2font','ja')}（${v('p2font')}）
+・いちばん上の大きな見出し（h1）：「${v('p2h1')}」
+・セクション1：小見出し（h2）「${v('p2s1h')}」、その下に段落（p）「${v('p2s1p')}」
+・セクション2：小見出し（h2）「${v('p2s2h')}」、その下に段落（p）「${v('p2s2p')}」、その下に${listJa(t)}で次の3つ（li）：「${v('p2li1')}」「${v('p2li2')}」「${v('p2li3')}」
+・最後にリンク（a）を1つ：「${v('p2site')}」→ ${v('p2url')}`;
+ return `[Conditions]
+- Theme: ${opt('p2theme','en')}
+- Background color (background-color): ${opt('p2bg','en')} (${v('p2bg')})
+- Text color (color): ${opt('p2fg','en')} (${v('p2fg')})
+- Font (font-family): ${opt('p2font','en')} (${v('p2font')})
+- Big heading at the top (h1): "${v('p2h1')}"
+- Section 1: subheading (h2) "${v('p2s1h')}", then a paragraph (p): "${v('p2s1p')}"
+- Section 2: subheading (h2) "${v('p2s2h')}", then a paragraph (p): "${v('p2s2p')}", then ${listEn(t)} with these 3 items (li): "${v('p2li1')}", "${v('p2li2')}", "${v('p2li3')}"
+- Last, one link (a): "${v('p2site')}" → ${v('p2url')}`}
+
+const P1={ja:s=>`次の条件で、HTMLのウェブページを1つ作ってください。CSSはHTMLファイルの中（<style>）に入れて、1つのファイルにしてください。コードは「<!DOCTYPE html>」から「</html>」まで、全部まとめて見せてください。
+
+${s}`,
+en:s=>`Make one webpage in HTML with the conditions below. Put the CSS inside the HTML file (in <style>) so it is all one file. Show the whole code together, from "<!DOCTYPE html>" to "</html>".
+
+${s}`};
+const P2={ja:s=>`私はHTMLを習ったことがありません。下の条件のウェブページを、自分でコードを打って作れるように教えてください。
+・1回に1ステップだけ教えてください。ページ全体のコードを見せないでください。
+・それぞれのタグやCSSの意味を、日本語でかんたんに説明してください。
+・私はパソコンにファイルを作りません。ウェブページの入力欄にコードを打つと、となりにプレビューが表示されます。ファイルの作り方やエディタの開き方は説明しないでください。
+・私は最初に「<!DOCTYPE html>」と打ちます。そこから始めてください。
+・CSSは、HTMLファイルの中の<style>に書く方法で教えてください。色は、条件にある「#」で始まるコードで書きます。
+・私が「できた」と書いたら、次のステップに進んでください。
+・私のコードにまちがいがあったら、どこがちがうかヒントをください（正しいコードを全部書かないでください）。
+・全部できたら、私が理解したか確かめる質問を3つしてください。
+
+${s}`,
+en:s=>`I have never learned HTML. Teach me so that I can type the code for the webpage below myself.
+- Teach me only one step at a time. Do not show the code for the whole page.
+- Explain what each tag and each CSS property means, simply.
+- I will not make a file on my computer. I type the code into a box on a webpage, and a preview appears next to it. Do not explain how to make a file or open an editor.
+- The first thing I type is "<!DOCTYPE html>". Start from there.
+- Teach me to write the CSS inside <style> in the same HTML file. Write the colors with the codes starting with "#" in the conditions.
+- When I write "done", go on to the next step.
+- If my code has a mistake, give me a hint about where it is wrong (do not write all the correct code).
+- When everything is finished, ask me 3 questions to check that I understood.
+
+${s}`};
+
+/* Part 1 prompt */
+let made=false,made2=false;
+function missing1(){const need={theme:'1',bg:'2',fg:'2',font:'3',h1:'4',para:'5',list:'6',li1:'6',li2:'6',li3:'6',site:'7',url:'7'};
+ return [...new Set(Object.keys(need).filter(k=>!v(k)).map(k=>need[k]))]}
+function buildP1(force){if(!(made||force))return;$('p1prompt').textContent=P1[LANG()](spec1(LANG()));made=true;try{localStorage.setItem('w11_made','1')}catch(e){}}
+$('make').addEventListener('click',()=>{const m=missing1(),box=$('missing');
+ if(m.length){box.hidden=false;box.textContent=(LANG()==='ja'?'まだ空欄があります：':'Still blank: ')+m.join(', ');return}
+ box.hidden=true;buildP1(true);p2ListName();const b=$('make');b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1200);
+ $('part1').scrollIntoView({behavior:'smooth'})});
+
+/* Part 2 design: must differ from Part 1 */
+function problems2(){const ja=LANG()==='ja',out=[];
+ if(missing1().length) out.push(ja?'先にパート0（パート1のデザイン）を全部うめてください。':'You must first fill in all of Part 0 (your Part 1 design).');
+ const need={p2theme:'1',p2bg:'2',p2fg:'2',p2font:'3',p2h1:'4',p2s1h:'5',p2s1p:'5',p2s2h:'6',p2s2p:'6',p2li1:'6',p2li2:'6',p2li3:'6',p2site:'7',p2url:'7'};
+ const miss=[...new Set(Object.keys(need).filter(k=>!v(k)).map(k=>need[k]))];
+ if(miss.length) out.push((ja?'次の番号の空欄をうめてください：':'You must fill in the blanks in: ')+miss.join(', '));
+ if(v('p2bg')&&opt('p2bg','en')===opt('bg','en')) out.push(ja?'背景の色は、パート1とちがう色をえらんでください。':'You must choose a different background color from Part 1.');
+ if(v('p2fg')&&opt('p2fg','en')===opt('fg','en')) out.push(ja?'文字の色は、パート1とちがう色をえらんでください。':'You must choose a different text color from Part 1.');
+ if(v('p2font')&&v('p2font')===v('font')) out.push(ja?'文字の種類は、パート1とちがうものをえらんでください。':'You must choose a different font from Part 1.');
+ if(v('p2h1')&&v('p2h1')===v('h1')) out.push(ja?'大きな見出しは、パート1とちがう文にしてください。':'You must write a different big heading from Part 1.');
+ if(v('p2bg')&&v('p2fg')&&lowContrast(v('p2bg'),v('p2fg'))) out.push(ja?'背景と文字は、もっとちがう色をえらんでください。':'You must choose background and text colors that are easier to read together.');
+ return out}
+function buildP2(force){if(!(made2||force))return;$('p2prompt').textContent=P2[LANG()](spec2(LANG()));made2=true;try{localStorage.setItem('w11_made2','1')}catch(e){}}
+$('make2').addEventListener('click',()=>{const pr=problems2(),box=$('missing2');
+ if(pr.length){box.hidden=false;box.innerHTML=pr.map(x=>'・'+x.replace(/</g,'&lt;')).join('<br>');return}
+ box.hidden=true;buildP2(true);renderChecks();const b=$('make2');b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1200)});
+
+/* copy buttons */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$(b.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+ b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1200)}));
+
+/* previews */
+const render=(c,f)=>{const x=$(c).value||'';$(f).srcdoc=x?'<meta name="referrer" content="no-referrer">'+x:''};
+/* Part 1 lock: only code for the Part 0 design (Part 1 colors + Part 1 heading), never Part 2 code */
+const P2CODES=['#eaf4fc','#fff8e6','#fdecee','#eaf7ef','#fffffe','#1f2a45','#222223','#5a3e2c','#1e5632'];
+const norm=x=>x.toLowerCase().replace(/\s+/g,'');
+function check1(){const raw=$('code1').value,c=raw.toLowerCase(),n=norm(raw),ja=LANG()==='ja',out=[];
+ if(!raw.trim()) return out;
+ if(missing1().length){out.push(ja?'先にパート0を全部うめて、「AIへの指示を作る」を押してください。':'You must first fill in all of Part 0 and press "Make my AI prompt".');return out}
+ if(P2CODES.some(h=>c.includes(h))||[v('p2h1'),v('p2s1h'),v('p2s2h')].some(t=>t&&norm(t).length>1&&n.includes(norm(t))))
+  out.push(ja?'これはパート2のコードです。パート1の欄には、パート0で決めたページのコードだけ使えます。':'This is Part 2 code. The Part 1 box only accepts code for the page you designed in Part 0.');
+ if(!c.includes(v('bg').toLowerCase())||!c.includes(v('fg').toLowerCase())) out.push(ja?'パート0で決めた背景の色と文字の色のコードが入っていません。パート1の指示で作ったコードを貼ってください。（AIが色を名前で書いたときは、AIに「条件にある色のコード（#で始まるもの）をそのまま使ってください」とたのみましょう）':'Your Part 0 background and text color codes are missing. Paste the code made from your Part 1 prompt. (If the AI wrote the colors as names, ask it: "Please use the color codes in the conditions (starting with #) exactly as written.")');
+ if(!n.includes(norm(v('h1')))) out.push(ja?'パート0で決めた大きな見出しが入っていません。パート1の指示で作ったコードを貼ってください。':'Your Part 0 big heading is missing. Paste the code made from your Part 1 prompt.');
+ return out}
+function render1(){const pr=check1(),e=$('p1err');
+ if(pr.length){e.innerHTML=pr.map(x=>'・'+x).join('<br>');e.classList.add('show');$('view1').srcdoc='<p style="font-family:sans-serif;color:#B3261E;padding:16px">'+(LANG()==='ja'?'このコードは表示できません。':'This code cannot be shown.')+'</p>'}
+ else{e.classList.remove('show');render('code1','view1')}}
+let t1,t2;$('code1').addEventListener('input',()=>{clearTimeout(t1);t1=setTimeout(render1,300)});
+$('code2').addEventListener('input',()=>{clearTimeout(t2);t2=setTimeout(()=>{render('code2','view2');renderChecks()},300)});
+
+/* Part 2: no pasting, no drag-drop (a URL on its own is OK) */
+const ed2=$('code2');
+function blocked(e){e.preventDefault();const n=$('nopaste');n.classList.add('show');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('show'),3500)}
+const isURL=t=>/^\s*https?:\/\/\S+\s*$/.test(t||'');
+ed2.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(!isURL(t))blocked(e)});ed2.addEventListener('drop',blocked);
+ed2.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromDrop'||e.inputType==='insertFromPasteAsQuotation')blocked(e);
+ else if(e.inputType==='insertFromPaste'){const t=e.dataTransfer?e.dataTransfer.getData('text/plain'):e.data;if(t!=null&&!isURL(t))blocked(e)}});
+/* Tab key inserts two spaces in both editors */
+['code1','code2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target,s=t.selectionStart;
+ t.setRangeText('  ',s,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}}));
+
+/* checklist for Part 2: checks the Part 2 design values */
+const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function fontRe(f){if(f==='serif')return /font-family\s*:[^;}]*(?<!sans-)serif/;if(f==='sans-serif')return /font-family\s*:[^;}]*sans-serif/;if(f==='cursive')return /font-family\s*:[^;}]*cursive/;return /font-family\s*:\s*[^;}\s]+/}
+function renderChecks(){const c=ed2.value.toLowerCase(),l=LANG(),lt=p2List()||'ol',bg=v('p2bg').toLowerCase(),fg=v('p2fg').toLowerCase(),fo=v('p2font');
+ const li=(c.match(/<li[\s>]/g)||[]).length,h2=(c.match(/<h2[\s>][\s\S]*?<\/h2>/g)||[]).length,pp=(c.match(/<p[\s>][\s\S]*?<\/p>/g)||[]).length;
+ const items=[
+  [/<h1[\s>][\s\S]*<\/h1>/.test(c)&&h2>=2,'見出し＋小見出し2つ','Heading + 2 subheadings','h1 + h2 ×2'],
+  [pp>=2,'段落2つ','2 paragraphs','p ×2'],
+  [new RegExp('<'+lt+'[\\s>][\\s\\S]*<\\/'+lt+'>').test(c)&&li>=3,(lt==='ol'?'番号付きリスト':'箇条書き')+'（3つ）',(lt==='ol'?'Numbered list':'Bulleted list')+' (3 items)',lt+' + li'],
+  [/<a\s[^>]*href\s*=\s*["'][^"']+["'][^>]*>[\s\S]*<\/a>/.test(c),'リンク','Link','a href'],
+  [!!bg&&new RegExp('background(-color)?\\s*:\\s*'+esc(bg)+'\\b').test(c),'背景の色（パート2の色）','Background color (Part 2 color)','background-color: '+(bg.toUpperCase()||'?')],
+  [!!fg&&new RegExp('(^|[^-\\w])color\\s*:\\s*'+esc(fg)+'\\b').test(c),'文字の色（パート2の色）','Text color (Part 2 color)','color: '+(fg.toUpperCase()||'?')],
+  [!!fo&&fontRe(fo).test(c),'文字の種類（パート2）','Font (Part 2)','font-family: '+(fo||'?')]];
+ const ok=items.filter(i=>i[0]).length;$('ccount').textContent=ok+' / '+items.length;
+ const ph=/<img\s[^>]*src\s*=\s*["']https?:\/\/[^"']+["']/.test(c),pc=$('photochk');pc.classList.toggle('ok',ph);pc.querySelector('.m').textContent=ph?'✓':'';
+ $('checks').innerHTML=items.map(i=>`<div class="chk${i[0]?' ok':''}"><span class="m">${i[0]?'✓':''}</span><span>${l==='ja'?i[1]:i[2]}<br><code class="t">${i[3]}</code></span></div>`).join('')}
+
+/* download (each file gets a small marker line at the top) */
+const clean=x=>x.replace(/--+/g,'-').replace(/[<>]/g,'');
+function stamp(id){const t=new Date().toISOString();
+ if(id==='code1') return `<!-- W11-P1 | ${t} -->\n`;
+ return `<!-- W11-P2 | bg=${v('p2bg')} | fg=${v('p2fg')} | font=${v('p2font')} | list=${p2List()} | h1=${clean(v('p2h1'))} | p1bg=${v('bg')} | p1h1=${clean(v('h1'))} | ${t} -->\n`}
+document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.dl;let val=$(id).value;
+ if(!val.trim()){alert(LANG()==='ja'?'コードがまだありません。':'There is no code yet.');return}
+ if(id==='code1'&&check1().length){render1();$('p1err').scrollIntoView({behavior:'smooth',block:'center'});return}
+ val=val.replace(/^<!-- W11-P[12] [^\n]*-->\n/,'');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stamp(id)+val],{type:'text/html'}));a.download=b.dataset.name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}));
+
+function onChange(id){if(['bg','fg','font','p2bg','p2fg','p2font'].includes(id))swatch();
+ if(P1F.includes(id)||P2F.includes(id)){clearTimeout(t1);t1=setTimeout(render1,300)}
+ if(P1F.includes(id)){buildP1(false);p2ListName();buildP2(false);renderChecks()}
+ if(P2F.includes(id)){buildP2(false);renderChecks()}}
+
+/* start */
+try{const s=localStorage.getItem('w11lang');if(s)setLang(s)}catch(e){}
+try{made=localStorage.getItem('w11_made')==='1';made2=localStorage.getItem('w11_made2')==='1'}catch(e){}
+swatch();buildP1(false);buildP2(false);p2ListName();render1();render('code2','view2');renderChecks();
+</script>
+</body>
+</html>
